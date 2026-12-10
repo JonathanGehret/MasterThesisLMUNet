@@ -121,6 +121,7 @@ def main():
 
     norm = NormalizerV3.load(args.norm)
     eco_presets = [[METRICS.index(m) for m in METRIC_SUBSETS[k]] for k in ("eco_3", "eco_5", "eco_10", "top_20")]
+    single_pool = [METRICS.index(m) for m in ("contag", "shdi", "ai", "ed", "pd", "sidi", "lsi", "iji", "joinent", "condent", "pladj", "cohesion")]
 
     datasets = []
     for path, bs in ((args.train32, args.bs32), (args.train64, args.bs64)):
@@ -164,7 +165,7 @@ def main():
                 L_tgt = apply_d4_spatial_torch(L_tgt, g)
             L_tgt = random_s5_permute_torch(L_tgt)
 
-            mv, mn, om, mf = build_training_conditioning(x, eco_preset_indices=eco_presets)
+            mv, mn, om, mf = build_training_conditioning(x, eco_preset_indices=eco_presets, single_metric_pool=single_pool)
             mv, mn, om, mf = mv.to(device), mn.to(device), om.to(device), mf.to(device)
             L_tgt = L_tgt.to(device)
             tokens_in, is_masked = maskgit_cosine_mask(L_tgt)

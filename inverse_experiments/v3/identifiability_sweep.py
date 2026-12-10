@@ -80,6 +80,29 @@ def analyze_window_identifiability(win_keys, metric_matrix, subsets=METRIC_SUBSE
     return results
 
 
+def rank_single_metrics(win_keys, metric_matrix, decimals=3):
+    """Rank all 56 individual metrics (k=1) by unique-preimage fraction and ambiguity bits."""
+    n_unique = len(win_keys)
+    rows = []
+    for k, m in enumerate(METRICS):
+        col = metric_matrix[:, k:k + 1]
+        buckets = Counter(_quantize_row(row, decimals=decimals) for row in col)
+        sizes = np.array(list(buckets.values()), dtype=np.int64)
+        win_mult = np.repeat(sizes, sizes)
+        nan_frac = float(np.isnan(col).mean())
+        rows.append(dict(
+            metric=m,
+            n_distinct_values=len(buckets),
+            nan_frac=round(nan_frac, 4),
+            unique_preimage_frac=round(float((win_mult == 1).mean()), 4),
+            mean_preimage_multiplicity=round(float(win_mult.mean()), 2),
+            mean_ambiguity_bits=round(float(np.mean(np.log2(win_mult))), 4),
+            info_bits=round(float(np.log2(n_unique) - np.mean(np.log2(win_mult))), 4),
+        ))
+    rows.sort(key=lambda r: (-r["info_bits"], -r["unique_preimage_frac"]))
+    return rows
+
+
 def window_scale_comparison(landscapes, rng, n_samples=1200):
     """Compare local 5x5 vs 9x9 vs global 32x32 metric-vector distinctiveness (eco_5 & all_56)."""
     N, H, W = landscapes.shape
@@ -167,6 +190,7 @@ def main():
         mat[i] = [d[m] for m in METRICS]
 
     subset_results = analyze_window_identifiability(u_keys, mat)
+    single_ranking = rank_single_metrics(u_keys, mat)
     print("\n=== Phase-Transition Sweep (5x5 S5xD4 Windows) ===")
     print(f"{'Subset':10s} | {'#M':>3s} | {'Unique%':>8s} | {'MeanMult':>8s} | {'p95Mult':>8s} | {'MaxMult':>8s} | {'AmbigBits':>9s}")
     print("-" * 70)
@@ -174,6 +198,18 @@ def main():
         print(f"{name:10s} | {r['n_metrics']:3d} | {r['unique_preimage_frac']*100:7.2f}% | "
               f"{r['mean_preimage_multiplicity']:8.2f} | {r['p95_preimage_multiplicity']:8.1f} | "
               f"{r['max_preimage_multiplicity']:8d} | {r['mean_ambiguity_bits']:9.3f}")
+
+    print("\n=== Top 15 Single Metrics (k=1) Ranked by Information Retained (bits) ===")
+    print(f"{'Rank':>4s} | {'Metric':10s} | {'InfoBits':>8s} | {'AmbigBits':>9s} | {'Unique%':>8s} | {'#Distinct':>9s} | {'NaN%':>6s}")
+    print("-" * 72)
+    for rank, r in enumerate(single_ranking[:15], 1):
+        print(f"{rank:4d} | {r['metric']:10s} | {r['info_bits']:8.3f} | {r['mean_ambiguity_bits']:9.3f} | "
+              f"{r['unique_preimage_frac']*100:7.2f}% | {r['n_distinct_values']:9d} | {r['nan_frac']*100:5.1f}%")
+
+    print("\n=== Bottom 5 Single Metrics (k=1, Most Underdetermined) ===")
+    for rank, r in enumerate(single_ranking[-5:], len(single_ranking) - 4):
+        print(f"{rank:4d} | {r['metric']:10s} | {r['info_bits']:8.3f} | {r['mean_ambiguity_bits']:9.3f} | "
+              f"{r['unique_preimage_frac']*100:7.2f}% | {r['n_distinct_values']:9d} | {r['nan_frac']*100:5.1f}%")
 
     # Per-family global metric fingerprints (means/stds of eco_5)
     eco5_idx = [METRICS.index(m) for m in METRIC_SUBSETS["eco_5"]]
@@ -193,6 +229,7 @@ def main():
         families=list(NLM_FAMILIES),
         elapsed_seconds=round(time.time() - t0, 2),
         window_5x5_identifiability=subset_results,
+        single_metric_ranking=single_ranking,
         window_scale_effective_dim=scale_results,
         family_global_eco5_fingerprints=family_fingerprints,
     )

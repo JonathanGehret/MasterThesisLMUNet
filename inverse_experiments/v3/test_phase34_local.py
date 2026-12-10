@@ -85,7 +85,9 @@ def test_phase34_all_scripts_compile():
         "identifiability_sweep.py",
         "maskgit_v3.py",
         "train_maskgit_v3.py",
+        "eval_maskgit_v3.py",
         "sample_maskgit_v3.py",
+        "run_colab_maskgit.py",
         "dataset_v3.py",
     ]
     for fn in files:

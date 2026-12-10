@@ -91,14 +91,15 @@ class MaskGITNetV3(nn.Module):
         return logits
 
 
-def build_training_conditioning(x_112, rng=None, eco_preset_indices=None):
-    """Apply random metric-channel & spatial-aggregation dropout for Regime C training.
+def build_training_conditioning(x_112, rng=None, eco_preset_indices=None, single_metric_pool=None):
+    """Apply random metric-channel & spatial-aggregation dropout for Regime C training (k=1..56).
 
     Per sample in batch (B, 112, H, W):
-      - 25%: full 56 dense metrics (exact inversion mode)
-      - 35%: sparse subset of 3..20 dense metrics
-      - 25%: global spatial-mean targets on 3..20 metrics (mode_flag=1)
-      - 15%: left-right / top-bottom regional mean gradient on 3..12 metrics (mode_flag=1)
+      - 20%: single metric dense map (k = 1) — reverses 1 metric map -> landscape!
+      - 20%: full 56 dense metrics (exact/near-exact inversion mode)
+      - 25%: sparse subset of 2..20 dense metrics
+      - 20%: global spatial-mean targets on 1..15 metrics (mode_flag=1, includes single scalar!)
+      - 15%: left-right / top-bottom regional mean gradient on 1..10 metrics (mode_flag=1)
     """
     B, _, H, W = x_112.shape
     val = x_112[:, :56].clone()
@@ -108,21 +109,32 @@ def build_training_conditioning(x_112, rng=None, eco_preset_indices=None):
 
     for i in range(B):
         u = float(np.random.random()) if rng is None else float(rng.random())
-        if u < 0.25:
+        if u < 0.20:
+            # Single metric dense map (k = 1)
+            if single_metric_pool and (np.random.random() < 0.55):
+                col = int(single_metric_pool[int(np.random.randint(len(single_metric_pool)))])
+            else:
+                col = int(np.random.randint(56))
+            obs[i, col] = 1.0
+        elif u < 0.40:
             # Full 56 dense metrics
             obs[i] = 1.0
-        elif u < 0.60:
-            # Sparse dense subset (3..20 channels)
+        elif u < 0.65:
+            # Sparse dense subset (2..20 channels)
             if eco_preset_indices and (np.random.random() < 0.4):
                 cols = eco_preset_indices[int(np.random.randint(len(eco_preset_indices)))]
             else:
-                k = int(np.random.randint(3, 21))
+                k = int(np.random.randint(2, 21))
                 cols = np.random.choice(56, size=k, replace=False)
             obs[i, cols] = 1.0
         elif u < 0.85:
-            # Global scalar target metrics (spatial average over valid pixels)
-            k = int(np.random.randint(3, 16))
-            cols = np.random.choice(56, size=k, replace=False)
+            # Global scalar target metrics (k=1..15, with 35% chance of k=1 single scalar!)
+            if np.random.random() < 0.35:
+                col = int(single_metric_pool[int(np.random.randint(len(single_metric_pool)))]) if single_metric_pool else int(np.random.randint(56))
+                cols = np.array([col])
+            else:
+                k = int(np.random.randint(2, 16))
+                cols = np.random.choice(56, size=k, replace=False)
             valid = (1.0 - nan[i, cols]).clamp(min=0.0)
             denom = valid.sum(dim=(1, 2), keepdim=True).clamp(min=1.0)
             mean_v = (val[i, cols] * valid).sum(dim=(1, 2), keepdim=True) / denom
@@ -131,9 +143,12 @@ def build_training_conditioning(x_112, rng=None, eco_preset_indices=None):
             obs[i, cols] = 1.0
             mode[i] = 1.0
         else:
-            # Smooth 1D spatial gradient between left/right or top/bottom half averages
-            k = int(np.random.randint(3, 12))
-            cols = np.random.choice(56, size=k, replace=False)
+            # Smooth 1D spatial gradient between left/right or top/bottom half averages (k=1..10)
+            k = 1 if (np.random.random() < 0.35) else int(np.random.randint(2, 11))
+            if k == 1 and single_metric_pool:
+                cols = np.array([int(single_metric_pool[int(np.random.randint(len(single_metric_pool)))])])
+            else:
+                cols = np.random.choice(56, size=k, replace=False)
             valid = (1.0 - nan[i, cols]).clamp(min=0.0)
             horiz = (np.random.random() < 0.5)
             if horiz:
