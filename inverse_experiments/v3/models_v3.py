@@ -125,7 +125,7 @@ class ForwardNetV3(nn.Module):
         return torch.cat([V * (1.0 - nan), nan], dim=1)
 
 
-def forward_v3_loss(v_pred, nl_pred, v_tgt, n_tgt, label_weight=3.0, delta=0.05):
+def forward_v3_loss(v_pred, nl_pred, v_tgt, n_tgt, label_weight=3.0, delta=0.15):
     """Weighted Huber + NaN BCE loss focusing extra capacity on the 16 label-identity metrics."""
     w = torch.ones(v_pred.shape[1], device=v_pred.device, dtype=v_pred.dtype)
     w[LABEL_METRIC_IDX] = float(label_weight)
@@ -215,20 +215,24 @@ class InverseNetV3(nn.Module):
         return out
 
 
-def inverse_affinity_loss(logits, target, mask, focal_gamma=1.5, boundary_boost=3.0):
-    """Hard-pair / distance-weighted focal BCE loss (inspired by connectomics MALIS).
+def inverse_affinity_loss(logits, target, mask, focal_gamma=0.0, boundary_boost=2.0):
+    """Distance- & boundary-weighted BCE loss (optionally focal when focal_gamma > 0).
 
-    - Distance-1 boundary pairs (target == 0) get boundary_boost weight so patch outlines stay sharp.
-    - Distance-2..4 pairs get 2x..4x weight so capacity focuses on disconnected-patch corner decisions.
-    - Focal factor (1 - p_t)^gamma suppresses gradient from trivial interior p=0.999 pairs.
+    Uses calibrated BCE (focal_gamma=0.0 by default) so predicted probabilities stay sharp
+    (>0.98 on clear interiors) and log-odds remain well-calibrated for Potts MAP decoding.
+    - Distance-1 boundary pairs (target == 0) get boundary_boost weight for sharp outlines.
+    - Distance-2..4 pairs get mild up-weighting (1.35x..2.05x) for disconnected-patch corners.
     """
     bce = F.binary_cross_entropy_with_logits(logits, target, reduction="none")
-    pt = torch.exp(-bce)
-    focal = (1.0 - pt).pow(focal_gamma)
+    if focal_gamma > 0:
+        pt = torch.exp(-bce)
+        focal = (1.0 - pt).pow(focal_gamma)
+    else:
+        focal = 1.0
 
     dist = torch.as_tensor(OFFSET_DIST, device=logits.device, dtype=bce.dtype).view(1, -1, 1, 1)
-    # dist 1 -> 1.0 (or boundary_boost on boundaries), dist 2 -> 2.0, dist 3 -> 3.0, dist 4 -> 4.0
-    w = dist.clone().expand_as(bce)
+    # dist 1 -> 1.0 (or boundary_boost on boundaries), dist 2 -> 1.35, dist 3 -> 1.70, dist 4 -> 2.05
+    w = (1.0 + 0.35 * (dist - 1.0)).expand_as(bce)
     is_boundary_n8 = (dist == 1.0) & (target < 0.5)
     w = torch.where(is_boundary_n8, torch.full_like(w, float(boundary_boost)), w)
 

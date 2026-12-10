@@ -23,17 +23,17 @@ PRESETS = {
         n_train32=6000, n_train64=1000,
         n_test32=200, n_test64=60, n_test128=20,
         eval_n32=100, eval_n64=40, eval_n128=20,
-        fwd_epochs=18, fwd_width=512, fwd_blocks=8, fwd_bs=8192,
-        inv_epochs=25, inv_base_c=128,
-        ref_epochs=12, ref_base_c=96,
+        fwd_epochs=35, fwd_width=512, fwd_blocks=8, fwd_bs=2048,
+        inv_epochs=35, inv_base_c=96,
+        ref_epochs=10, ref_base_c=96, ref_steps=120,
     ),
     "full": dict(
         n_train32=24000, n_train64=4000,
         n_test32=200, n_test64=60, n_test128=30,
         eval_n32=200, eval_n64=60, eval_n128=30,
-        fwd_epochs=45, fwd_width=512, fwd_blocks=8, fwd_bs=8192,
-        inv_epochs=55, inv_base_c=128,
-        ref_epochs=25, ref_base_c=96,
+        fwd_epochs=55, fwd_width=512, fwd_blocks=8, fwd_bs=2048,
+        inv_epochs=60, inv_base_c=128,
+        ref_epochs=20, ref_base_c=96, ref_steps=200,
     ),
 }
 
@@ -136,6 +136,7 @@ def main():
     run_cmd(["python3", "-m", "v3.train_refiner_v3", "--train32", tr32, "--train64", tr64,
              "--val", te32, "--norm", norm, "--forward", fwd_best,
              "--epochs", str(cfg["ref_epochs"]), "--base-c", str(cfg["ref_base_c"]),
+             "--steps-per-ep", str(cfg["ref_steps"]),
              "--out", ref_pt], cwd=inv_dir)
 
     # 5. Evaluate all 3 sizes

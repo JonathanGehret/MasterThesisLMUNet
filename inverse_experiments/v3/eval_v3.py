@@ -69,7 +69,7 @@ def main():
     ap.add_argument("--norm", type=str, required=True)
     ap.add_argument("--test", type=str, required=True)
     ap.add_argument("--n", type=int, default=20)
-    ap.add_argument("--cpsat-time", type=float, default=4.0)
+    ap.add_argument("--cpsat-time", type=float, default=2.0)
     ap.add_argument("--skip-old-decoder", action="store_true")
     ap.add_argument("--out", type=str, default="")
     args = ap.parse_args()

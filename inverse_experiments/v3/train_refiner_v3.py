@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--bs64", type=int, default=8)
     ap.add_argument("--lr", type=float, default=8e-4)
     ap.add_argument("--error-boost", type=float, default=10.0)
+    ap.add_argument("--steps-per-ep", type=int, default=150)
     ap.add_argument("--out", type=str, required=True)
     ap.add_argument("--val-maps", type=int, default=100)
     args = ap.parse_args()
@@ -150,8 +151,8 @@ def main():
     model = ResidualRefinerV3(c_in=342, base_c=args.base_c).to(device)
     print(f"[ResidualRefinerV3] Parameters: {sum(p.numel() for p in model.parameters()):,}", flush=True)
 
-    # Cap batches per epoch so ForwardNetV3 on-the-fly corruptions stay brisk (~1-2 min/ep on L4)
-    steps_per_ep = min(250, sum(len(ds["L"]) // ds["bs"] for ds in datasets))
+    # Cap batches per epoch so ForwardNetV3 on-the-fly corruptions stay brisk (~1 min/ep on L4)
+    steps_per_ep = min(args.steps_per_ep, sum(len(ds["L"]) // ds["bs"] for ds in datasets))
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(
         opt, max_lr=args.lr, total_steps=args.epochs * steps_per_ep, pct_start=0.1

@@ -112,12 +112,12 @@ def main():
     ap.add_argument("--forward", type=str, default="", help="Path to ForwardNetV3 checkpoint")
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--base-c", type=int, default=128)
-    ap.add_argument("--bs32", type=int, default=64)
-    ap.add_argument("--bs64", type=int, default=16)
-    ap.add_argument("--lr", type=float, default=1e-3)
+    ap.add_argument("--bs32", type=int, default=32)
+    ap.add_argument("--bs64", type=int, default=8)
+    ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--noise-sd", type=float, default=0.25)
-    ap.add_argument("--focal-gamma", type=float, default=1.5)
-    ap.add_argument("--boundary-boost", type=float, default=3.0)
+    ap.add_argument("--focal-gamma", type=float, default=0.0)
+    ap.add_argument("--boundary-boost", type=float, default=2.0)
     ap.add_argument("--resume", type=str, default="")
     ap.add_argument("--out", type=str, required=True)
     ap.add_argument("--val-maps", type=int, default=200)
@@ -161,7 +161,7 @@ def main():
     batch_specs = [(si, b) for si, ds in enumerate(datasets) for b in range(len(ds["L"]) // ds["bs"])]
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(
-        opt, max_lr=args.lr, total_steps=args.epochs * len(batch_specs), pct_start=0.08
+        opt, max_lr=args.lr, total_steps=args.epochs * len(batch_specs), pct_start=0.12
     )
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
