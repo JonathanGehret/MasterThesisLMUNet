@@ -184,7 +184,7 @@ def maskgit_cosine_mask(L_true):
     rand_scores = torch.rand((B, N), device=L_true.device)
     k_mask = (mask_ratio * N).ceil().long().clamp(1, N)
 
-    tokens = L_true.clone().view(B, N)
+    tokens = L_true.reshape(B, N).clone()
     is_masked = torch.zeros((B, N), dtype=torch.bool, device=L_true.device)
     for i in range(B):
         idx = torch.topk(rand_scores[i], int(k_mask[i].item()), largest=True).indices
@@ -274,9 +274,9 @@ def sample_maskgit(
         score = torch.where(is_masked, score, torch.full_like(score, 1e9))
 
         # Keep lowest n_keep_masked scores masked; unmask everything else
-        flat_score = score.view(B, N)
-        flat_tok = tokens.view(B, N)
-        flat_samp = sampled.view(B, N)
+        flat_score = score.reshape(B, N)
+        flat_tok = tokens.reshape(B, N)
+        flat_samp = sampled.reshape(B, N)
         for i in range(B):
             thresh = torch.kthvalue(flat_score[i], n_keep_masked).values
             unmask = (flat_tok[i] == MASK_TOKEN) & (flat_score[i] > thresh)
