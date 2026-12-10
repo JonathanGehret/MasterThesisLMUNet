@@ -1,0 +1,209 @@
+{
+  "n_maps": 100,
+  "size": 32,
+  "families": [
+    "randomcluster",
+    "gaussianfield",
+    "fbm",
+    "mosaic",
+    "percolation"
+  ],
+  "elapsed_seconds": 48.72,
+  "window_5x5_identifiability": {
+    "all_56": {
+      "n_metrics": 56,
+      "n_unique_windows": 8000,
+      "n_distinct_signatures": 7965,
+      "unique_preimage_frac": 0.9918,
+      "mean_preimage_multiplicity": 1.01,
+      "p95_preimage_multiplicity": 1.0,
+      "max_preimage_multiplicity": 3,
+      "mean_ambiguity_bits": 0.0091
+    },
+    "top_20": {
+      "n_metrics": 20,
+      "n_unique_windows": 8000,
+      "n_distinct_signatures": 7822,
+      "unique_preimage_frac": 0.9595,
+      "mean_preimage_multiplicity": 1.056,
+      "p95_preimage_multiplicity": 1.0,
+      "max_preimage_multiplicity": 6,
+      "mean_ambiguity_bits": 0.0484
+    },
+    "label_16": {
+      "n_metrics": 16,
+      "n_unique_windows": 8000,
+      "n_distinct_signatures": 7670,
+      "unique_preimage_frac": 0.9289,
+      "mean_preimage_multiplicity": 1.118,
+      "p95_preimage_multiplicity": 2.0,
+      "max_preimage_multiplicity": 7,
+      "mean_ambiguity_bits": 0.0939
+    },
+    "eco_10": {
+      "n_metrics": 10,
+      "n_unique_windows": 8000,
+      "n_distinct_signatures": 7768,
+      "unique_preimage_frac": 0.9485,
+      "mean_preimage_multiplicity": 1.077,
+      "p95_preimage_multiplicity": 2.0,
+      "max_preimage_multiplicity": 6,
+      "mean_ambiguity_bits": 0.0643
+    },
+    "eco_5": {
+      "n_metrics": 5,
+      "n_unique_windows": 8000,
+      "n_distinct_signatures": 7767,
+      "unique_preimage_frac": 0.9483,
+      "mean_preimage_multiplicity": 1.077,
+      "p95_preimage_multiplicity": 2.0,
+      "max_preimage_multiplicity": 6,
+      "mean_ambiguity_bits": 0.0646
+    },
+    "eco_3": {
+      "n_metrics": 3,
+      "n_unique_windows": 8000,
+      "n_distinct_signatures": 7668,
+      "unique_preimage_frac": 0.9284,
+      "mean_preimage_multiplicity": 1.118,
+      "p95_preimage_multiplicity": 2.0,
+      "max_preimage_multiplicity": 7,
+      "mean_ambiguity_bits": 0.0944
+    }
+  },
+  "window_scale_effective_dim": {
+    "window_5x5": {
+      "n_samples": 800,
+      "n_active_metrics": 55,
+      "pca_dim_90": 7,
+      "pca_dim_95": 11,
+      "pca_dim_99": 19
+    },
+    "window_9x9": {
+      "n_samples": 800,
+      "n_active_metrics": 55,
+      "pca_dim_90": 8,
+      "pca_dim_95": 11,
+      "pca_dim_99": 20
+    },
+    "window_32x32": {
+      "n_samples": 100,
+      "n_active_metrics": 54,
+      "pca_dim_90": 5,
+      "pca_dim_95": 7,
+      "pca_dim_99": 14
+    }
+  },
+  "family_global_eco5_fingerprints": {
+    "randomcluster": {
+      "contag": {
+        "mean": 22.2997,
+        "sd": 10.789
+      },
+      "ed": {
+        "mean": 1.1186,
+        "sd": 0.1683
+      },
+      "pd": {
+        "mean": 0.2047,
+        "sd": 0.0526
+      },
+      "shdi": {
+        "mean": 1.2696,
+        "sd": 0.1761
+      },
+      "ai": {
+        "mean": 43.1085,
+        "sd": 8.8682
+      }
+    },
+    "gaussianfield": {
+      "contag": {
+        "mean": 39.4645,
+        "sd": 9.4836
+      },
+      "ed": {
+        "mean": 0.4282,
+        "sd": 0.17
+      },
+      "pd": {
+        "mean": 0.0364,
+        "sd": 0.0277
+      },
+      "shdi": {
+        "mean": 1.3384,
+        "sd": 0.208
+      },
+      "ai": {
+        "mean": 80.5189,
+        "sd": 9.0292
+      }
+    },
+    "fbm": {
+      "contag": {
+        "mean": 38.0542,
+        "sd": 12.2902
+      },
+      "ed": {
+        "mean": 0.557,
+        "sd": 0.2396
+      },
+      "pd": {
+        "mean": 0.0701,
+        "sd": 0.0458
+      },
+      "shdi": {
+        "mean": 1.2532,
+        "sd": 0.2087
+      },
+      "ai": {
+        "mean": 72.6544,
+        "sd": 12.5709
+      }
+    },
+    "mosaic": {
+      "contag": {
+        "mean": 42.1518,
+        "sd": 7.2065
+      },
+      "ed": {
+        "mean": 0.2044,
+        "sd": 0.0759
+      },
+      "pd": {
+        "mean": 0.0104,
+        "sd": 0.0053
+      },
+      "shdi": {
+        "mean": 1.1662,
+        "sd": 0.2204
+      },
+      "ai": {
+        "mean": 92.1184,
+        "sd": 3.6224
+      }
+    },
+    "percolation": {
+      "contag": {
+        "mean": 24.6612,
+        "sd": 8.3464
+      },
+      "ed": {
+        "mean": 0.9651,
+        "sd": 0.136
+      },
+      "pd": {
+        "mean": 0.1319,
+        "sd": 0.0228
+      },
+      "shdi": {
+        "mean": 1.3267,
+        "sd": 0.151
+      },
+      "ai": {
+        "mean": 51.5321,
+        "sd": 7.0714
+      }
+    }
+  }
+}

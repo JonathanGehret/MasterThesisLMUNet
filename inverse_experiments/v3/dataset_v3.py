@@ -25,6 +25,7 @@ if _PARENT not in sys.path:
 from enumerate_preimages import canonical
 from lsm_metrics import METRICS, compute_metrics
 from run_experiment import random_cluster
+from v3.nlm_generators import NLM_FAMILIES, sample_diverse_landscape
 from v3.symmetry import canonical_windows_s5_d4
 
 
@@ -109,32 +110,42 @@ def metric_maps_fast(ls, cache=None):
 
 
 def _worker_one(args):
-    seed, size, hard_frac = args
+    seed, size, hard_frac, family, n_classes = args
     rng = np.random.default_rng(seed)
-    if hard_frac > 0.0 and rng.random() < hard_frac:
-        p = float(rng.uniform(0.20, 0.40))
+    k = int(rng.integers(2, 6)) if n_classes == 0 else int(n_classes)
+    if family == "randomcluster" and k == 5:
+        if hard_frac > 0.0 and rng.random() < hard_frac:
+            p = float(rng.uniform(0.20, 0.40))
+        else:
+            p = float(rng.uniform(0.10, 0.60))
+        ai = rng.dirichlet(np.ones(5))
+        ls = canonical(random_cluster(size, p, ai, rng))
+        fam_used = "randomcluster"
     else:
-        p = float(rng.uniform(0.10, 0.60))
-    ai = rng.dirichlet(np.ones(5))
-    ls = canonical(random_cluster(size, p, ai, rng))
+        ls_raw, meta = sample_diverse_landscape(size, family=family, n_classes=k, rng=rng)
+        ls = canonical(ls_raw)
+        p = float(meta.get("p", meta.get("hurst", meta.get("p_coarse", -1.0))))
+        fam_used = meta["family"]
     m = metric_maps_fast(ls)
-    return ls, m, np.float32(p)
+    return ls, m, np.float32(p), fam_used, np.int8(k)
 
 
-def generate_dataset(n, size, seed, out_path, hard_frac=0.0, workers=None):
+def generate_dataset(n, size, seed, out_path, hard_frac=0.0, workers=None, family="randomcluster", n_classes=5):
     workers = workers or max(1, (os.cpu_count() or 2))
     t0 = time.time()
-    tasks = [(seed * 1_000_000 + i, size, hard_frac) for i in range(n)]
+    tasks = [(seed * 1_000_000 + i, size, hard_frac, family, n_classes) for i in range(n)]
     with Pool(workers) as pool:
         res = pool.map(_worker_one, tasks, chunksize=max(1, min(16, n // (workers * 4) + 1)))
     landscapes = np.stack([r[0] for r in res])
     metrics = np.stack([r[1] for r in res])
     ps = np.array([r[2] for r in res], dtype=np.float32)
+    fams = np.array([r[3] for r in res])
+    ks = np.array([r[4] for r in res], dtype=np.int8)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    np.savez(out_path, landscapes=landscapes, metrics=metrics, p=ps)
+    np.savez(out_path, landscapes=landscapes, metrics=metrics, p=ps, family=fams, n_classes=ks)
     dt = time.time() - t0
-    print(f"Saved {out_path}: {n} maps ({size}x{size}, hard_frac={hard_frac}) in {dt:.1f}s "
-          f"({n / dt:.1f} maps/s)", flush=True)
+    print(f"Saved {out_path}: {n} maps ({size}x{size}, family={family}, k={n_classes}, hard_frac={hard_frac}) "
+          f"in {dt:.1f}s ({n / dt:.1f} maps/s)", flush=True)
     return landscapes, metrics, ps
 
 
@@ -146,6 +157,11 @@ def main():
     ap.add_argument("--out", type=str, required=True)
     ap.add_argument("--hard-frac", type=float, default=0.0,
                     help="Fraction of maps sampled from hard p in [0.20, 0.40] (use 0.0 for test sets)")
+    ap.add_argument("--family", type=str, default="randomcluster",
+                    choices=list(NLM_FAMILIES) + ["mixed"],
+                    help="NLM family (randomcluster, gaussianfield, fbm, mosaic, percolation, or mixed)")
+    ap.add_argument("--n-classes", type=int, default=5,
+                    help="Number of classes (2..5, or 0 for random k in {2,3,4,5})")
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--save-normalizer", type=str, default="",
                     help="Optional path to fit and save NormalizerV3 .npz")
@@ -153,6 +169,7 @@ def main():
     _, metrics, _ = generate_dataset(
         args.n, args.size, args.seed, args.out,
         hard_frac=args.hard_frac, workers=args.workers or None,
+        family=args.family, n_classes=args.n_classes,
     )
     if args.save_normalizer:
         norm = NormalizerV3().fit(metrics)
