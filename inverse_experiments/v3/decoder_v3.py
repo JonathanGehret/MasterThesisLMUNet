@@ -489,6 +489,8 @@ def polish_syndrome_exact_16(ls, target_m, k=5, max_rounds=4, max_dfs_patches=7)
             #     (plus their 1-hop 8-neighbors, since a swapped partner may sit on the clean side!) ---
             rem_mask = (isl_lab == isl_id) & bad
             rem_br, rem_bc = np.where(rem_mask)
+            if len(rem_br) == 0:
+                continue
             rr0, rr1 = max(0, int(rem_br.min()) - 2), min(H, int(rem_br.max()) + 3)
             rc0, rc1 = max(0, int(rem_bc.min()) - 2), min(W, int(rem_bc.max()) + 3)
             core_patches = rank_by_bad_overlap(
