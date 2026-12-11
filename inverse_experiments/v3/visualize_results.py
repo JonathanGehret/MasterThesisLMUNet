@@ -1,0 +1,184 @@
+"""Generate clean visual figures for Inverse v3 benchmarks, 1-metric identifiability,
+and MaskGIT (k=1..56 + 64x64 spatial gradient) landscape samples.
+
+Usage:
+    python3 -m v3.visualize_results
+"""
+import json
+import os
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+import numpy as np
+
+_PARENT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PARENT not in sys.path:
+    sys.path.insert(0, _PARENT)
+
+from lsm_metrics import compute_metrics
+
+# Ecological 5-class land-cover palette (water, forest, grass, crop, urban/bare)
+PALETTE = ListedColormap(["#2b5c8f", "#2d7d46", "#88c057", "#e6c24c", "#c85a32"])
+
+
+def plot_maskgit_gallery(samples_path, out_path):
+    d = np.load(samples_path)
+    gt = d["ground_truth"]  # (2, 32, 32)
+    grad = d["gradient_64x64"]  # (4, 64, 64)
+
+    fig = plt.figure(figsize=(16, 11.5), dpi=160)
+    gs = fig.add_gridspec(3, 6, height_ratios=[1.0, 1.0, 1.35], hspace=0.38, wspace=0.18)
+
+    # Row 0: Ground truth 0 + reconstructions/samples conditioned on different # of metrics
+    row0 = [
+        ("Ground Truth\n(32×32)", gt[0]),
+        ("Full 56 Dense\n(sample 1)", d["dense_56"][0, 0]),
+        ("1-Metric Dense\ncontag", d["dense_1m_contag"][0, 0]),
+        ("1-Metric Dense\ncohesion", d["dense_1m_cohesion"][0, 0]),
+        ("1-Metric Dense\ned", d["dense_1m_ed"][0, 0]),
+        ("1-Metric Dense\nshdi", d["dense_1m_shdi"][0, 0]),
+    ]
+    for col, (title, arr) in enumerate(row0):
+        ax = fig.add_subplot(gs[0, col])
+        ax.imshow(arr, cmap=PALETTE, vmin=0, vmax=4, interpolation="nearest")
+        m = compute_metrics(arr)
+        ax.set_title(title, fontsize=10, fontweight="bold")
+        ax.set_xlabel(f"contag={m['contag']:.0f}  ed={m['ed']:.2f}", fontsize=8)
+        ax.set_xticks([]); ax.set_yticks([])
+
+    # Row 1: Diverse samples from 5-metric global (eco_5) & 1-metric global scalar (contag)
+    row1 = [
+        ("Ground Truth\n(target for row)", gt[1]),
+        ("Global eco_5\nSample A", d["global_eco5"][1, 0]),
+        ("Global eco_5\nSample B", d["global_eco5"][1, 1]),
+        ("Global eco_5\nSample C", d["global_eco5"][1, 2]),
+        ("Global 1-Metric\ncontag (A)", d["global_1m_contag"][1, 0]),
+        ("Global 1-Metric\ncontag (B)", d["global_1m_contag"][1, 1]),
+    ]
+    for col, (title, arr) in enumerate(row1):
+        ax = fig.add_subplot(gs[1, col])
+        ax.imshow(arr, cmap=PALETTE, vmin=0, vmax=4, interpolation="nearest")
+        m = compute_metrics(arr)
+        ax.set_title(title, fontsize=10, fontweight="bold")
+        ax.set_xlabel(f"contag={m['contag']:.0f}  ai={m['ai']:.0f}", fontsize=8)
+        ax.set_xticks([]); ax.set_yticks([])
+
+    # Row 2: 64x64 Spatial Gradient (Left fragmented -> Right connected), 4 diverse samples
+    gs_bot = gs[2, :].subgridspec(1, 4, wspace=0.16)
+    for i in range(4):
+        ax = fig.add_subplot(gs_bot[0, i])
+        arr = grad[i]
+        ax.imshow(arr, cmap=PALETTE, vmin=0, vmax=4, interpolation="nearest")
+        ax.axvline(31.5, color="white", linestyle="--", linewidth=1.0, alpha=0.8)
+        ml = compute_metrics(arr[:, :32])
+        mr = compute_metrics(arr[:, 32:])
+        ax.set_title(f"64×64 Spatial Gradient — Sample {i + 1}", fontsize=10, fontweight="bold")
+        ax.set_xlabel(
+            f"Left: contag={ml['contag']:.0f}, ai={ml['ai']:.0f}  →  Right: contag={mr['contag']:.0f}, ai={mr['ai']:.0f}",
+            fontsize=8,
+        )
+        ax.set_xticks([]); ax.set_yticks([])
+
+    fig.suptitle(
+        "Phase 3 MaskGITNetV3 (k = 1..56, 5 NLM Families) — Generated Landscapes",
+        fontsize=14, fontweight="bold", y=0.98,
+    )
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    fig.savefig(out_path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
+def plot_benchmarks_and_identifiability(out_dir, out_path):
+    e32 = json.load(open(os.path.join(out_dir, "eval32_v3_fixed.json")))["summary"]
+    e64 = json.load(open(os.path.join(out_dir, "eval64_v3_fixed.json")))["summary"]
+    e128 = json.load(open(os.path.join(out_dir, "eval128_v3_fixed.json")))["summary"]
+    ident = json.load(open(os.path.join(out_dir, "phase3_identifiability.json")))
+
+    fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.8), dpi=160)
+
+    # Panel A: v2 vs v3 exact layout (%)
+    ax = axes[0]
+    sizes = ["32×32", "64×64", "128×128"]
+    x = np.arange(len(sizes))
+    w = 0.20
+    v2 = [86.5, 53.3, 25.0]
+    v3_potts = [e["exact_input"]["potts_map"]["exact_layout"] * 100 for e in (e32, e64, e128)]
+    v3_neu = [e["exact_input"]["neural_refined"]["exact_layout"] * 100 for e in (e32, e64, e128)]
+    v3_ex = [e["exact_input"]["hybrid_exact16"]["exact_layout"] * 100 for e in (e32, e64, e128)]
+
+    b1 = ax.bar(x - 1.5 * w, v2, w, label="v2 baseline", color="#8c96a0")
+    b2 = ax.bar(x - 0.5 * w, v3_potts, w, label="v3 + Potts MAP", color="#5b9bd5")
+    b3 = ax.bar(x + 0.5 * w, v3_neu, w, label="v3 + Neural (Path B)", color="#2e7d32")
+    b4 = ax.bar(x + 1.5 * w, v3_ex, w, label="v3 + Exact16 (Path A)", color="#1b4f72")
+    for bars in (b1, b3, b4):
+        for bar in bars:
+            h = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.5)
+    ax.set_xticks(x); ax.set_xticklabels(sizes, fontsize=10)
+    ax.set_ylim(0, 108)
+    ax.set_ylabel("Exact Layout Recovery (%)")
+    ax.set_title("A. Inverse v3 (fast) vs. v2 Baseline", fontweight="bold")
+    ax.legend(fontsize=8, loc="upper right")
+    ax.grid(axis="y", alpha=0.25)
+
+    # Panel B: Identifiability curve across metric subsets + #1 single metric
+    ax = axes[1]
+    sub = ident["window_5x5_identifiability"]
+    single = ident["single_metric_ranking"]
+    labels = ["56\n(all)", "20\n(top)", "10\n(eco)", "5\n(eco)", "3\n(eco)", "1\n(contag)", "1\n(median)"]
+    med_single = single[len(single) // 2]["unique_preimage_frac"] * 100
+    uniq_vals = [
+        sub["all_56"]["unique_preimage_frac"] * 100,
+        sub["top_20"]["unique_preimage_frac"] * 100,
+        sub["eco_10"]["unique_preimage_frac"] * 100,
+        sub["eco_5"]["unique_preimage_frac"] * 100,
+        sub["eco_3"]["unique_preimage_frac"] * 100,
+        single[0]["unique_preimage_frac"] * 100,
+        med_single,
+    ]
+    colors = ["#1b4f72", "#2874a6", "#2e86c1", "#3498db", "#5dade2", "#d35400", "#a93226"]
+    bars = ax.bar(np.arange(len(labels)), uniq_vals, color=colors, width=0.62)
+    for bar, val in zip(bars, uniq_vals):
+        ax.text(bar.get_x() + bar.get_width() / 2, val + 1.8, f"{val:.1f}%", ha="center", va="bottom", fontsize=8)
+    ax.set_xticks(np.arange(len(labels))); ax.set_xticklabels(labels, fontsize=8.5)
+    ax.set_ylim(0, 110)
+    ax.set_ylabel("Unique 5×5 Preimage (%)")
+    ax.set_title("B. Identifiability Phase Transition", fontweight="bold")
+    ax.grid(axis="y", alpha=0.25)
+
+    # Panel C: Top 10 single metrics (k=1) by unique preimage %
+    ax = axes[2]
+    top10 = single[:10][::-1]
+    names = [r["metric"] for r in top10]
+    vals = [r["unique_preimage_frac"] * 100 for r in top10]
+    y = np.arange(len(names))
+    bars = ax.barh(y, vals, color="#2e7d32", alpha=0.88)
+    for bar, val in zip(bars, vals):
+        ax.text(val + 1.2, bar.get_y() + bar.get_height() / 2, f"{val:.1f}%", va="center", fontsize=8)
+    ax.set_yticks(y); ax.set_yticklabels(names, fontsize=9)
+    ax.set_xlim(0, 92)
+    ax.set_xlabel("Unique 5×5 Window Preimage (%)")
+    ax.set_title("C. Top 10 Single Metrics (k = 1)", fontweight="bold")
+    ax.grid(axis="x", alpha=0.25)
+
+    fig.tight_layout()
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    fig.savefig(out_path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
+if __name__ == "__main__":
+    out_dir = os.path.join(_PARENT, "out")
+    plot_maskgit_gallery(
+        os.path.join(out_dir, "maskgit_samples_v3.npz"),
+        os.path.join(out_dir, "fig_maskgit_samples.png"),
+    )
+    plot_benchmarks_and_identifiability(
+        out_dir,
+        os.path.join(out_dir, "fig_v3_benchmarks_and_identifiability.png"),
+    )

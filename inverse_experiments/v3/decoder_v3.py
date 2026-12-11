@@ -300,12 +300,12 @@ def solve_potts_cpsat(n_nodes, edges, k=5, time_limit_s=5.0, warm_col=None, work
     return None, None
 
 
-def decode_potts_map(prob, k=5, sure_thr=0.90, use_cpsat=True, time_limit_s=2.0, tabu_iters=15000, max_cpsat_nodes=250):
+def decode_potts_map(prob, k=5, sure_thr=0.90, use_cpsat=True, time_limit_s=2.0, tabu_iters=15000, max_cpsat_nodes=380):
     """Phase 2A decoder: (40, H, W) probabilities -> (H, W) int8 landscape + info dict."""
     t0 = time.time()
     thr_used = sure_thr
     comp_2d, edges, sizes = build_potts_superpixel_graph(prob, sure_thr=thr_used)
-    for fallback_thr in (0.80, 0.70, 0.55):
+    for fallback_thr in (0.85, 0.75, 0.65):
         if len(sizes) <= max_cpsat_nodes:
             break
         if fallback_thr < thr_used:
@@ -316,7 +316,7 @@ def decode_potts_map(prob, k=5, sure_thr=0.90, use_cpsat=True, time_limit_s=2.0,
     col_tabu, score_tabu = solve_potts_tabu(n_nodes, edges, k=k, iters=tabu_iters, restarts=3)
     col, score, solver_used = col_tabu, score_tabu, "potts_tabu"
 
-    if use_cpsat and 1 < n_nodes <= max_cpsat_nodes + 100:
+    if use_cpsat and 1 < n_nodes <= max_cpsat_nodes + 120:
         col_cp, score_cp = solve_potts_cpsat(
             n_nodes, edges, k=k, time_limit_s=time_limit_s, warm_col=col_tabu
         )

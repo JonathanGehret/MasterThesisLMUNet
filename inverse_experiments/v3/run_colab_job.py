@@ -28,12 +28,12 @@ PRESETS = {
         ref_epochs=10, ref_base_c=96, ref_steps=120,
     ),
     "full": dict(
-        n_train32=24000, n_train64=4000,
+        n_train32=18000, n_train64=3000,
         n_test32=200, n_test64=60, n_test128=30,
-        eval_n32=200, eval_n64=60, eval_n128=30,
-        fwd_epochs=55, fwd_width=512, fwd_blocks=8, fwd_bs=2048,
-        inv_epochs=60, inv_base_c=128,
-        ref_epochs=20, ref_base_c=96, ref_steps=200,
+        eval_n32=100, eval_n64=60, eval_n128=30,
+        fwd_epochs=50, fwd_width=512, fwd_blocks=8, fwd_bs=2048,
+        inv_epochs=50, inv_base_c=128,
+        ref_epochs=16, ref_base_c=96, ref_steps=160,
     ),
 }
 
