@@ -46,18 +46,17 @@ def main():
     # 1. Export 6 deterministic test cases + Python reference metrics
     run_cmd(["python3", "-m", "v3.r_parity_check", "--export-cases", case_dir], cwd=inv_dir)
 
-    # 2. Ensure R + terra + landscapemetrics are installed (Colab already has Rscript!)
+    # 2. Ensure R + terra + landscapemetrics are installed (fast binary apt via Colab's r2u!)
     rc = run_cmd(["Rscript", "-e", "stopifnot(requireNamespace('terra', quietly=TRUE), requireNamespace('landscapemetrics', quietly=TRUE))"], check=False)
     if rc != 0:
-        # Install fast system GDAL/GEOS/PROJ + R packages via Posit Package Manager binary repo for Ubuntu
         run_cmd(["apt-get", "update", "-qq"])
-        run_cmd(["apt-get", "install", "-y", "-qq", "r-cran-terra", "libgdal-dev", "libgeos-dev", "libproj-dev"], check=False)
-        run_cmd([
-            "Rscript", "-e",
-            "options(repos=c(CRAN='https://packagemanager.posit.co/cran/__linux__/jammy/latest')); "
-            "if (!requireNamespace('terra', quietly=TRUE)) install.packages('terra', Ncpus=4); "
-            "if (!requireNamespace('landscapemetrics', quietly=TRUE)) install.packages('landscapemetrics', Ncpus=4)"
-        ])
+        run_cmd(["apt-get", "install", "-y", "-qq", "r-cran-terra", "r-cran-landscapemetrics"], check=False)
+        rc2 = run_cmd(["Rscript", "-e", "stopifnot(requireNamespace('terra', quietly=TRUE), requireNamespace('landscapemetrics', quietly=TRUE))"], check=False)
+        if rc2 != 0:
+            run_cmd([
+                "Rscript", "-e",
+                "install.packages(c('terra', 'landscapemetrics'), repos='https://cloud.r-project.org', Ncpus=4)"
+            ])
 
     # 3. Run R landscapemetrics::window_lsm reference
     run_cmd(["Rscript", "v3/r_parity_reference.R", case_dir], cwd=inv_dir)

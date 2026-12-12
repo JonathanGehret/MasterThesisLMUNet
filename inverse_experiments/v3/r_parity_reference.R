@@ -40,19 +40,28 @@ for (gf in grid_files) {
   case_name <- sub("_grid\\.csv$", "", basename(gf))
   cat(sprintf("[R parity] Processing %s ...\n", case_name))
   mat <- as.matrix(read.csv(gf, header = FALSE))
-  # Unit cell resolution (1 x 1) with projected CRS-like extent matching Python pixel grid
+  # Unit cell resolution (1m x 1m) in planar metric CRS matching Python pixel grid
   r <- terra::rast(mat)
   terra::ext(r) <- c(0, ncol(mat), 0, nrow(mat))
+  terra::crs(r) <- "EPSG:3857"
 
-  res <- landscapemetrics::window_lsm(r, window = win, what = what)
-  layer <- res[[1]]
   for (m in metrics) {
     key <- paste0("lsm_l_", m)
     out_path <- file.path(case_dir, sprintf("%s_r_%s.csv", case_name, m))
-    if (!is.null(layer[[key]])) {
-      m_mat <- terra::as.matrix(layer[[key]], wide = TRUE)
-      write.table(m_mat, file = out_path, sep = ",", row.names = FALSE, col.names = FALSE, na = "NaN")
-    }
+    tryCatch({
+      res <- if (m == "rpr") {
+        landscapemetrics::window_lsm(r, window = win, what = key, classes_max = 5)
+      } else {
+        landscapemetrics::window_lsm(r, window = win, what = key)
+      }
+      layer <- res[[1]][[key]]
+      if (!is.null(layer)) {
+        m_mat <- terra::as.matrix(layer, wide = TRUE)
+        write.table(m_mat, file = out_path, sep = ",", row.names = FALSE, col.names = FALSE, na = "NaN")
+      }
+    }, error = function(e) {
+      cat(sprintf("  [R parity] WARN %s / %s failed: %s\n", case_name, key, conditionMessage(e)))
+    })
   }
 }
 cat("[R parity] Done.\n")
