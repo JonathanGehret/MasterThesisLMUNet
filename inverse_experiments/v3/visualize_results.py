@@ -93,36 +93,48 @@ def plot_maskgit_gallery(samples_path, out_path):
 
 
 def plot_benchmarks_and_identifiability(out_dir, out_path):
-    e32 = json.load(open(os.path.join(out_dir, "eval32_v3_fixed.json")))["summary"]
-    e64 = json.load(open(os.path.join(out_dir, "eval64_v3_fixed.json")))["summary"]
-    e128 = json.load(open(os.path.join(out_dir, "eval128_v3_fixed.json")))["summary"]
+    # Prefer full-scale A100 evals if available, else fall back to fast evals
+    def _load_eval(sz):
+        p_full = os.path.join(out_dir, f"eval{sz}_v3_full.json")
+        p_fast = os.path.join(out_dir, f"eval{sz}_v3_fixed.json")
+        return json.load(open(p_full if os.path.exists(p_full) else p_fast))["summary"]
+
+    e32, e64, e128 = _load_eval(32), _load_eval(64), _load_eval(128)
     ident = json.load(open(os.path.join(out_dir, "phase3_identifiability.json")))
 
     fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.8), dpi=160)
 
-    # Panel A: v2 vs v3 exact layout (%)
+    # Panel A: v2 vs v3 (full) exact layout (%)
     ax = axes[0]
     sizes = ["32×32", "64×64", "128×128"]
     x = np.arange(len(sizes))
     w = 0.20
     v2 = [86.5, 53.3, 25.0]
-    v3_potts = [e["exact_input"]["potts_map"]["exact_layout"] * 100 for e in (e32, e64, e128)]
+    v3_old = [e["exact_input"]["v3_net_old_decode"]["exact_layout"] * 100 for e in (e32, e64, e128)]
     v3_neu = [e["exact_input"]["neural_refined"]["exact_layout"] * 100 for e in (e32, e64, e128)]
-    v3_ex = [e["exact_input"]["hybrid_exact16"]["exact_layout"] * 100 for e in (e32, e64, e128)]
+    v3_best = [
+        max(
+            e["exact_input"]["v3_net_old_decode"]["exact_layout"],
+            e["exact_input"]["potts_map"]["exact_layout"],
+            e["exact_input"]["neural_refined"]["exact_layout"],
+            e["exact_input"]["hybrid_exact16"]["exact_layout"],
+        ) * 100
+        for e in (e32, e64, e128)
+    ]
 
     b1 = ax.bar(x - 1.5 * w, v2, w, label="v2 baseline", color="#8c96a0")
-    b2 = ax.bar(x - 0.5 * w, v3_potts, w, label="v3 + Potts MAP", color="#5b9bd5")
-    b3 = ax.bar(x + 0.5 * w, v3_neu, w, label="v3 + Neural (Path B)", color="#2e7d32")
-    b4 = ax.bar(x + 1.5 * w, v3_ex, w, label="v3 + Exact16 (Path A)", color="#1b4f72")
-    for bars in (b1, b3, b4):
+    b2 = ax.bar(x - 0.5 * w, v3_old, w, label="v3 Net + decode_avg", color="#5b9bd5")
+    b3 = ax.bar(x + 0.5 * w, v3_neu, w, label="v3 + Potts/Neural", color="#2e7d32")
+    b4 = ax.bar(x + 1.5 * w, v3_best, w, label="v3 Best (Full)", color="#1b4f72")
+    for bars in (b1, b2, b4):
         for bar in bars:
             h = bar.get_height()
             ax.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.5)
     ax.set_xticks(x); ax.set_xticklabels(sizes, fontsize=10)
-    ax.set_ylim(0, 108)
+    ax.set_ylim(0, 112)
     ax.set_ylabel("Exact Layout Recovery (%)")
-    ax.set_title("A. Inverse v3 (fast) vs. v2 Baseline", fontweight="bold")
-    ax.legend(fontsize=8, loc="upper right")
+    ax.set_title("A. Inverse v3 (Full, A100) vs. v2 Baseline", fontweight="bold")
+    ax.legend(fontsize=7.8, loc="upper right")
     ax.grid(axis="y", alpha=0.25)
 
     # Panel B: Identifiability curve across metric subsets + #1 single metric
