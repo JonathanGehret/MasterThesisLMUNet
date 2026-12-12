@@ -300,9 +300,39 @@ def solve_potts_cpsat(n_nodes, edges, k=5, time_limit_s=5.0, warm_col=None, work
     return None, None
 
 
-def decode_potts_map(prob, k=5, sure_thr=0.90, use_cpsat=True, time_limit_s=2.0, tabu_iters=15000, max_cpsat_nodes=380):
-    """Phase 2A decoder: (40, H, W) probabilities -> (H, W) int8 landscape + info dict."""
+def potts_pixel_energy(ls, prob, eps=1e-4, clip_logodds=8.0):
+    """Exact pixel-level Potts log-odds objective for any (H, W) landscape."""
+    H, W = ls.shape
+    total = 0.0
+    for k, (di, dj) in enumerate(OFFSETS):
+        r1, c0, c1 = H - di, max(0, -dj), W - max(0, dj)
+        p = np.clip(prob[k, :r1, c0:c1].astype(np.float64), eps, 1.0 - eps)
+        lo = np.clip(np.log(p / (1.0 - p)), -clip_logodds, clip_logodds)
+        same = (ls[:r1, c0:c1] == ls[di:, c0 + dj:c1 + dj])
+        total += float(lo[same].sum())
+    return total
+
+
+def decode_potts_map(prob, k=5, sure_thr=0.90, use_cpsat=True, time_limit_s=2.0, tabu_iters=8000, max_cpsat_nodes=320):
+    """Phase 2A decoder: (40, H, W) probabilities -> (H, W) int8 landscape + info dict.
+
+    Always evaluates fast `decode_avg(prob)` as a strong baseline and compares under the
+    exact pixel-level Potts log-odds objective, so large 128x128 maps (500+ patches) can
+    never be degraded by an under-converged global solver.
+    """
     t0 = time.time()
+    best_ls = None
+    best_e = -1e30
+    solver_used = "potts_tabu"
+    try:
+        from decode import decode_avg
+        ls_avg = decode_avg(prob)[0][0].astype(np.int8)
+        best_ls = ls_avg
+        best_e = potts_pixel_energy(ls_avg, prob)
+        solver_used = "decode_avg"
+    except ImportError:
+        ls_avg = None
+
     thr_used = sure_thr
     comp_2d, edges, sizes = build_potts_superpixel_graph(prob, sure_thr=thr_used)
     for fallback_thr in (0.85, 0.75, 0.65):
@@ -313,22 +343,63 @@ def decode_potts_map(prob, k=5, sure_thr=0.90, use_cpsat=True, time_limit_s=2.0,
             comp_2d, edges, sizes = build_potts_superpixel_graph(prob, sure_thr=thr_used)
     n_nodes = len(sizes)
 
-    col_tabu, score_tabu = solve_potts_tabu(n_nodes, edges, k=k, iters=tabu_iters, restarts=3)
-    col, score, solver_used = col_tabu, score_tabu, "potts_tabu"
+    if (1 < n_nodes <= max_cpsat_nodes) or (ls_avg is None):
+        col_tabu, score_tabu = solve_potts_tabu(n_nodes, edges, k=k, iters=tabu_iters, restarts=2)
+        col, cand_solver = col_tabu, "potts_tabu"
 
-    if use_cpsat and 1 < n_nodes <= max_cpsat_nodes + 120:
-        col_cp, score_cp = solve_potts_cpsat(
-            n_nodes, edges, k=k, time_limit_s=time_limit_s, warm_col=col_tabu
-        )
-        if col_cp is not None and score_cp >= score_tabu - 1e-6:
-            col, score, solver_used = col_cp, score_cp, "cpsat"
+        if use_cpsat:
+            col_cp, score_cp = solve_potts_cpsat(
+                n_nodes, edges, k=k, time_limit_s=time_limit_s, warm_col=col_tabu
+            )
+            if col_cp is not None and score_cp >= score_tabu - 1e-6:
+                col, cand_solver = col_cp, "cpsat"
 
-    ls = col[comp_2d]
-    return ls, dict(
+        ls_potts = col[comp_2d].astype(np.int8)
+        e_potts = potts_pixel_energy(ls_potts, prob)
+        if e_potts > best_e + 1e-6:
+            best_ls, best_e, solver_used = ls_potts, e_potts, cand_solver
+    elif n_nodes > max_cpsat_nodes:
+        # Fast monotonic greedy ICM refinement on the patch graph starting from decode_avg
+        # (only accepts moves that strictly improve exact Potts log-odds energy).
+        comp_avg, edges_avg, sizes_avg = build_potts_superpixel_graph(prob, sure_thr=0.50)
+        m_nodes = len(sizes_avg)
+        # Initialize each superpixel to majority class of ls_avg
+        col = np.zeros(m_nodes, dtype=np.int32)
+        for u in range(m_nodes):
+            vals = ls_avg[comp_avg == u]
+            if len(vals):
+                col[u] = int(np.bincount(vals, minlength=k).argmax())
+        nb = [[] for _ in range(m_nodes)]
+        for u, v, w in edges_avg:
+            nb[u].append((v, w))
+            nb[v].append((u, w))
+        gain_mat = np.zeros((m_nodes, k), dtype=np.float64)
+        for u in range(m_nodes):
+            for v, w in nb[u]:
+                gain_mat[u, col[v]] += w
+        for _ in range(8):
+            moved = False
+            for u in range(m_nodes):
+                c_old = int(col[u])
+                c_new = int(np.argmax(gain_mat[u]))
+                if gain_mat[u, c_new] > gain_mat[u, c_old] + 1e-6:
+                    for v, w in nb[u]:
+                        gain_mat[v, c_old] -= w
+                        gain_mat[v, c_new] += w
+                    col[u] = c_new
+                    moved = True
+            if not moved:
+                break
+        ls_icm = col[comp_avg].astype(np.int8)
+        e_icm = potts_pixel_energy(ls_icm, prob)
+        if e_icm > best_e + 1e-6:
+            best_ls, best_e, solver_used = ls_icm, e_icm, "decode_avg+icm"
+
+    return best_ls, dict(
         n_superpixels=n_nodes,
         n_edges=len(edges),
         sure_thr=thr_used,
-        score=score,
+        score=round(best_e, 3),
         solver=solver_used,
         seconds=round(time.time() - t0, 3),
     )
