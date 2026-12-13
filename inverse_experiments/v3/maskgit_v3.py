@@ -91,15 +91,16 @@ class MaskGITNetV3(nn.Module):
         return logits
 
 
-def build_training_conditioning(x_112, rng=None, eco_preset_indices=None, single_metric_pool=None):
+def build_training_conditioning(x_112, rng=None, eco_preset_indices=None, single_metric_pool=None, uncond_prob=0.10):
     """Apply random metric-channel & spatial-aggregation dropout for Regime C training (k=1..56).
 
     Per sample in batch (B, 112, H, W):
+      - 10%: unconditional (obs=0) to enable Classifier-Free Guidance (CFG) at sampling time
       - 20%: single metric dense map (k = 1) — reverses 1 metric map -> landscape!
-      - 20%: full 56 dense metrics (exact/near-exact inversion mode)
-      - 25%: sparse subset of 2..20 dense metrics
-      - 20%: global spatial-mean targets on 1..15 metrics (mode_flag=1, includes single scalar!)
-      - 15%: left-right / top-bottom regional mean gradient on 1..10 metrics (mode_flag=1)
+      - 18%: full 56 dense metrics (exact/near-exact inversion mode)
+      - 22%: sparse subset of 2..20 dense metrics
+      - 18%: global spatial-mean targets on 1..15 metrics (mode_flag=1, includes single scalar!)
+      - 12%: left-right / top-bottom regional mean gradient on 1..10 metrics (mode_flag=1)
     """
     B, _, H, W = x_112.shape
     val = x_112[:, :56].clone()
@@ -109,7 +110,11 @@ def build_training_conditioning(x_112, rng=None, eco_preset_indices=None, single
 
     for i in range(B):
         u = float(np.random.random()) if rng is None else float(rng.random())
-        if u < 0.20:
+        if u < uncond_prob:
+            # Unconditional (obs = 0, mode = 0) for Classifier-Free Guidance
+            continue
+        u = (u - uncond_prob) / max(1e-6, 1.0 - uncond_prob)
+        if u < 0.22:
             # Single metric dense map (k = 1)
             if single_metric_pool and (np.random.random() < 0.55):
                 col = int(single_metric_pool[int(np.random.randint(len(single_metric_pool)))])
@@ -213,6 +218,7 @@ def sample_maskgit(
     steps=18,
     temperature=1.0,
     choice_temp=4.5,
+    cfg_scale=1.0,
     device="cuda",
     amp=True,
 ):
@@ -224,6 +230,7 @@ def sample_maskgit(
         steps: number of iterative unmasking steps
         temperature: sampling temperature for class categorical draw (0 = argmax)
         choice_temp: Gumbel noise scale for unmasking order (higher = more diverse samples)
+        cfg_scale: Classifier-Free Guidance scale (1.0 = no CFG, 1.5..3.0 = sharper conditioning)
     Returns:
         landscapes: (B, H, W) numpy int8 in 0..4
     """
@@ -238,10 +245,22 @@ def sample_maskgit(
     B, _, H, W = mv.shape
     N = H * W
 
+    use_cfg = (cfg_scale is not None) and (abs(float(cfg_scale) - 1.0) > 1e-4)
+    if use_cfg:
+        z_mv = torch.zeros_like(mv)
+        z_mn = torch.zeros_like(mn)
+        z_om = torch.zeros_like(om)
+        z_mf = torch.zeros_like(mf)
+
     tokens = torch.full((B, H, W), MASK_TOKEN, dtype=torch.long, device=dev)
     for t in range(1, steps + 1):
         with torch.amp.autocast(device_type=dev.type, enabled=use_amp):
-            logits = model(tokens, mv, mn, om, mf).float()  # (B, 5, H, W)
+            if use_cfg:
+                logits_c = model(tokens, mv, mn, om, mf).float()
+                logits_u = model(tokens, z_mv, z_mn, z_om, z_mf).float()
+                logits = logits_u + float(cfg_scale) * (logits_c - logits_u)
+            else:
+                logits = model(tokens, mv, mn, om, mf).float()  # (B, 5, H, W)
         probs = F.softmax(logits / max(temperature, 1e-4), dim=1) if temperature > 0 else F.softmax(logits, dim=1)
 
         if temperature > 0 and t < steps:
