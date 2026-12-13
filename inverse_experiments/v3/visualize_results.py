@@ -222,6 +222,69 @@ def plot_valid_ensembles_32x32(out_dir, out_path):
     print(f"Saved {out_path}")
 
 
+def _align_classes(pred, true, k=5):
+    """Align arbitrary class permutation of `pred` to `true` via Hungarian matching for clean visual comparison."""
+    from scipy.optimize import linear_sum_assignment
+    cm = np.zeros((k, k), dtype=np.int64)
+    for a in range(k):
+        for b in range(k):
+            cm[a, b] = int(((pred == a) & (true == b)).sum())
+    r_ind, c_ind = linear_sum_assignment(-cm)
+    lut = np.arange(k, dtype=np.int8)
+    for a, b in zip(r_ind, c_ind):
+        lut[a] = b
+    return lut[pred]
+
+
+def plot_real_satellite_reconstruction(out_dir, out_path):
+    npz_path = os.path.join(out_dir, "real_landcover_samples.npz")
+    if not os.path.exists(npz_path):
+        return
+    d = np.load(npz_path)
+    specs = [
+        ("podlasie_ccilc_32x32", "Europe: ESA CCI-LC Podlasie (32×32)"),
+        ("podlasie_ccilc_64x64", "Europe: ESA CCI-LC Podlasie (64×64)"),
+        ("augusta_nlcd_32x32",   "USA: USGS NLCD Augusta (32×32)"),
+        ("augusta_nlcd_64x64",   "USA: USGS NLCD Augusta (64×64)"),
+    ]
+    specs = [(k, lbl) for k, lbl in specs if f"{k}_true" in d]
+    n_rows = len(specs)
+    fig, axes = plt.subplots(n_rows, 6, figsize=(14.5, 2.55 * n_rows), dpi=160)
+    if n_rows == 1:
+        axes = axes[None, :]
+
+    for r, (key, label) in enumerate(specs):
+        trues = d[f"{key}_true"]
+        preds = d[f"{key}_exact16"]
+        n_show = min(3, len(trues))
+        for j in range(3):
+            ax_t = axes[r, 2 * j]
+            ax_p = axes[r, 2 * j + 1]
+            if j < n_show:
+                t = trues[j]
+                p = _align_classes(preds[j], t)
+                acc = float((p == t).mean()) * 100.0
+                ax_t.imshow(t, cmap=PALETTE, vmin=0, vmax=4, interpolation="nearest")
+                ax_p.imshow(p, cmap=PALETTE, vmin=0, vmax=4, interpolation="nearest")
+                ax_t.set_title(f"Real Patch {j + 1}", fontsize=8.5, fontweight="bold")
+                ax_p.set_title(f"Zero-Shot Rec ({acc:.1f}% px)", fontsize=8.5, fontweight="bold",
+                               color="#1b7f37" if acc >= 99.5 else "#222222")
+            else:
+                ax_t.axis("off"); ax_p.axis("off")
+            ax_t.set_xticks([]); ax_t.set_yticks([])
+            ax_p.set_xticks([]); ax_p.set_yticks([])
+        axes[r, 0].set_ylabel(label, fontsize=8.5, fontweight="bold", rotation=0, labelpad=88, va="center")
+
+    fig.suptitle(
+        "Phase 4 Zero-Shot Real Satellite Land-Cover Reconstruction (Trained Only on Synthetic NLMs)",
+        fontsize=13, fontweight="bold", y=0.995,
+    )
+    fig.tight_layout(rect=[0.11, 0.0, 1.0, 0.97])
+    fig.savefig(out_path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
 if __name__ == "__main__":
     out_dir = os.path.join(_PARENT, "out")
     plot_maskgit_gallery(
@@ -235,4 +298,8 @@ if __name__ == "__main__":
     plot_valid_ensembles_32x32(
         out_dir,
         os.path.join(out_dir, "fig_valid_ensembles_32x32.png"),
+    )
+    plot_real_satellite_reconstruction(
+        out_dir,
+        os.path.join(out_dir, "fig_real_satellite_reconstruction.png"),
     )

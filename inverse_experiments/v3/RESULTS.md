@@ -149,6 +149,19 @@ Evaluated our full-scale `randomcluster_k5`-trained models zero-shot on unseen N
 | **`fbm_k5`** *(unseen fractal)* | **50.0% / 47.5%** | **40.0% / 40.0%** | 0.993 / 0.992 | 92.9–95.1% |
 | **`percolation_k5`** *(fine pixel noise)* | 0.0% / 0.0% | 4.0% / 4.0% | 0.987 / 0.988 | 47.6–53.8% |
 
+### C. Zero-Shot Real Satellite Land-Cover Reconstruction (`v3/eval_real_landcover.py`, `out/eval_real_landcover.json`)
+Evaluated our saved full-scale `v3` weights (trained **strictly** on synthetic `nlm_randomcluster`, zero real training pixels!) directly on real European (**ESA CCI-LC Podlasie, Poland**) and US (**USGS NLCD Augusta, Georgia**) satellite land-cover rasters remapped to `≤ 5` classes (CORINE Level-1 style):
+
+| Real Satellite Dataset | Size | `ForwardNetV3` R² | `v3` Old | `v3` Potts | **`v3` Neural (E)** | **`v3` Exact16 (E)** | **`v3` Neural (P)** | Exact `5×5` Windows |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **ESA CCI-LC Podlasie (Europe)** | `32×32` (n=30) | **0.9956** | 16.7% | 30.0% | **43.3%** | **43.3%** | **43.3%** | **97.20%** |
+| **ESA CCI-LC Podlasie (Europe)** | `64×64` (n=15) | **0.9948** | 0.0% | 6.7% | 13.3% | 13.3% | **26.7%** | **97.58%** |
+| **USGS NLCD Augusta (USA)** | `32×32` (n=30) | **0.9937** | 30.0% | 50.0% | **56.7%** | **60.0%** | **56.7%** | **94.35%** |
+| **USGS NLCD Augusta (USA)** | `64×64` (n=15) | **0.9934** | 6.7% | 20.0% | 20.0% | 20.0% | **33.3%** | **98.49%** |
+
+- `ForwardNetV3` achieves **`R² = 0.993–0.996`** zero-shot on real satellite imagery across both continents.
+- Our Phase 2A/2B decoder + syndrome refiner **2×–3× boosted** exact recovery on real satellite tiles (`16.7% → 43.3%` Europe, `30.0% → 60.0%` USA, `94–98.5%` exact `5×5` windows) without a single real training example. Figure: `out/fig_real_satellite_reconstruction.png`.
+
 ---
 
 ## 7. Quick Reproduction Commands
@@ -175,3 +188,4 @@ colab run                                   --timeout 0 inverse_experiments/v3/r
 - `fig_equifinality_gallery.png` — Distinct valid `5×5` landscapes sharing the exact same single metric (`pr`, `np`, `lpi`, `ed`, `shdi`, `contag`).
 - `fig_blindspot_heatmap.png` — 16×16 conditional unexplained-variance blind-spot matrix.
 - `fig_valid_ensembles_32x32.png` — Phase 3C verified-valid `32×32` landscape ensembles hitting the exact same single metric (`pr`, `lpi`, `shdi`, `ed`, `contag`).
+- `fig_real_satellite_reconstruction.png` — Phase 4 zero-shot reconstruction of real European (ESA CCI-LC Podlasie) & US (USGS NLCD Augusta) satellite land-cover patches.
