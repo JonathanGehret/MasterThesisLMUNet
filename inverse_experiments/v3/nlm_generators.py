@@ -47,7 +47,7 @@ def _bin_continuous(field, n_classes, weights):
 
 
 def nlm_randomcluster(size, p=None, n_classes=5, weights=None, rng=None):
-    """Python port of NLMR::nlm_randomcluster supporting variable class count k."""
+    """Python port of NLMR::nlm_randomcluster (Saura & Martinez-Millan 2000) for variable k."""
     rng = np.random.default_rng() if rng is None else rng
     if p is None:
         p = float(rng.uniform(0.10, 0.60))
@@ -58,9 +58,18 @@ def nlm_randomcluster(size, p=None, n_classes=5, weights=None, rng=None):
     if n_comp > 0:
         comp_cls = rng.choice(n_classes, size=n_comp, p=w).astype(np.int8)
         out[mask] = comp_cls[lab[mask] - 1]
-    unfilled = out < 0
-    if unfilled.any():
-        out[unfilled] = rng.choice(n_classes, size=int(unfilled.sum()), p=w).astype(np.int8)
+    if (out < 0).all():
+        out[rng.integers(size), rng.integers(size)] = rng.choice(n_classes, p=w)
+    # Iteratively fill remaining cells by majority class of labelled 8-neighbours
+    while (out < 0).any():
+        nxt = out.copy()
+        for r, c in zip(*np.where(out < 0)):
+            nb = out[max(0, r - 1):r + 2, max(0, c - 1):c + 2].ravel()
+            nb = nb[nb >= 0]
+            if len(nb):
+                vals, cnt = np.unique(nb, return_counts=True)
+                nxt[r, c] = rng.choice(vals[cnt == cnt.max()])
+        out = nxt
     return out
 
 
