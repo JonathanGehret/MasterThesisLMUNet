@@ -1,0 +1,303 @@
+{
+  "size": "32x32",
+  "n_candidates": 24,
+  "n_keep": 6,
+  "cfg_scale": 2.0,
+  "metrics": {
+    "pr": {
+      "description": "Weakest (Patch Richness = 3 classes)",
+      "target": 3.0,
+      "tolerance": 0.01,
+      "raw_cfg_mae": 1.7917,
+      "valid_rate": 1.0,
+      "final_mae": 0.0,
+      "achieved_values": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "structural_diversity": 0.3047,
+      "unconstrained_spread": {
+        "contag": {
+          "min": 22.136,
+          "max": 36.601,
+          "sd": 5.124
+        },
+        "ed": {
+          "min": 0.258,
+          "max": 0.408,
+          "sd": 0.053
+        },
+        "ai": {
+          "min": 80.774,
+          "max": 88.582,
+          "sd": 2.785
+        },
+        "shdi": {
+          "min": 0.89,
+          "max": 1.09,
+          "sd": 0.076
+        },
+        "np": {
+          "min": 19.0,
+          "max": 29.0,
+          "sd": 4.11
+        },
+        "lpi": {
+          "min": 16.797,
+          "max": 59.961,
+          "sd": 15.936
+        }
+      }
+    },
+    "np": {
+      "description": "Weak (Number of Patches = 25)",
+      "target": 25.0,
+      "tolerance": 0.5,
+      "raw_cfg_mae": 107.9167,
+      "valid_rate": 0.0,
+      "final_mae": 48.1667,
+      "achieved_values": [
+        61.0,
+        72.0,
+        72.0,
+        76.0,
+        77.0,
+        81.0
+      ],
+      "structural_diversity": 0.4722,
+      "unconstrained_spread": {
+        "contag": {
+          "min": 30.34,
+          "max": 49.882,
+          "sd": 6.353
+        },
+        "ed": {
+          "min": 0.634,
+          "max": 0.901,
+          "sd": 0.085
+        },
+        "ai": {
+          "min": 54.506,
+          "max": 68.461,
+          "sd": 4.436
+        },
+        "shdi": {
+          "min": 0.821,
+          "max": 1.24,
+          "sd": 0.13
+        },
+        "np": {
+          "min": 61.0,
+          "max": 81.0,
+          "sd": 6.256
+        },
+        "lpi": {
+          "min": 28.613,
+          "max": 72.852,
+          "sd": 14.69
+        }
+      }
+    },
+    "lpi": {
+      "description": "Weak (Largest Patch Index = 35%)",
+      "target": 35.0,
+      "tolerance": 0.6,
+      "raw_cfg_mae": 16.3883,
+      "valid_rate": 0.25,
+      "final_mae": 0.3874,
+      "achieved_values": [
+        34.9609,
+        34.4727,
+        35.5469,
+        34.4727,
+        34.668,
+        35.3516
+      ],
+      "structural_diversity": 0.4355,
+      "unconstrained_spread": {
+        "contag": {
+          "min": 23.319,
+          "max": 37.858,
+          "sd": 5.005
+        },
+        "ed": {
+          "min": 0.564,
+          "max": 0.732,
+          "sd": 0.054
+        },
+        "ai": {
+          "min": 64.294,
+          "max": 73.518,
+          "sd": 2.982
+        },
+        "shdi": {
+          "min": 1.126,
+          "max": 1.487,
+          "sd": 0.115
+        },
+        "np": {
+          "min": 54.0,
+          "max": 92.0,
+          "sd": 12.697
+        },
+        "lpi": {
+          "min": 34.473,
+          "max": 35.547,
+          "sd": 0.417
+        }
+      }
+    },
+    "shdi": {
+      "description": "Medium (Shannon Diversity = 1.25)",
+      "target": 1.25,
+      "tolerance": 0.015,
+      "raw_cfg_mae": 0.1712,
+      "valid_rate": 0.5,
+      "final_mae": 0.0131,
+      "achieved_values": [
+        1.2374,
+        1.2396,
+        1.2627,
+        1.2351,
+        1.2632,
+        1.2354
+      ],
+      "structural_diversity": 0.5052,
+      "unconstrained_spread": {
+        "contag": {
+          "min": 26.489,
+          "max": 29.892,
+          "sd": 1.179
+        },
+        "ed": {
+          "min": 0.791,
+          "max": 0.927,
+          "sd": 0.047
+        },
+        "ai": {
+          "min": 53.715,
+          "max": 60.832,
+          "sd": 2.476
+        },
+        "shdi": {
+          "min": 1.235,
+          "max": 1.263,
+          "sd": 0.012
+        },
+        "np": {
+          "min": 81.0,
+          "max": 132.0,
+          "sd": 16.314
+        },
+        "lpi": {
+          "min": 26.172,
+          "max": 55.371,
+          "sd": 11.459
+        }
+      }
+    },
+    "ed": {
+      "description": "Medium (Edge Density = 0.60)",
+      "target": 0.6,
+      "tolerance": 0.012,
+      "raw_cfg_mae": 0.0487,
+      "valid_rate": 0.958,
+      "final_mae": 0.0095,
+      "achieved_values": [
+        0.6113,
+        0.5889,
+        0.6113,
+        0.6113,
+        0.6113,
+        0.5996
+      ],
+      "structural_diversity": 0.4332,
+      "unconstrained_spread": {
+        "contag": {
+          "min": 23.236,
+          "max": 45.815,
+          "sd": 7.819
+        },
+        "ed": {
+          "min": 0.589,
+          "max": 0.611,
+          "sd": 0.009
+        },
+        "ai": {
+          "min": 69.997,
+          "max": 71.235,
+          "sd": 0.415
+        },
+        "shdi": {
+          "min": 0.954,
+          "max": 1.479,
+          "sd": 0.184
+        },
+        "np": {
+          "min": 55.0,
+          "max": 76.0,
+          "sd": 8.808
+        },
+        "lpi": {
+          "min": 16.016,
+          "max": 67.188,
+          "sd": 19.624
+        }
+      }
+    },
+    "contag": {
+      "description": "Strongest (Contagion = 38.0)",
+      "target": 38.0,
+      "tolerance": 0.6,
+      "raw_cfg_mae": 13.7783,
+      "valid_rate": 0.458,
+      "final_mae": 0.5347,
+      "achieved_values": [
+        37.4144,
+        38.5643,
+        38.5572,
+        38.5553,
+        38.4536,
+        38.4922
+      ],
+      "structural_diversity": 0.2772,
+      "unconstrained_spread": {
+        "contag": {
+          "min": 37.414,
+          "max": 38.564,
+          "sd": 0.416
+        },
+        "ed": {
+          "min": 0.219,
+          "max": 0.39,
+          "sd": 0.051
+        },
+        "ai": {
+          "min": 84.867,
+          "max": 91.52,
+          "sd": 2.461
+        },
+        "shdi": {
+          "min": 1.071,
+          "max": 1.354,
+          "sd": 0.113
+        },
+        "np": {
+          "min": 12.0,
+          "max": 19.0,
+          "sd": 2.211
+        },
+        "lpi": {
+          "min": 29.785,
+          "max": 41.211,
+          "sd": 4.022
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 336.9
+}

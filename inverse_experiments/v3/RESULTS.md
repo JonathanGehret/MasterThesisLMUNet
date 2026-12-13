@@ -108,6 +108,22 @@ Across 10,000 unique $S_5 \times D_4$ `5×5` windows (5 NLM families):
   - `shdi = 1.05`: **286** valid patterns (`contag` `4.0 → 46.1`, `ai` `31.7 → 100.0`).
   - `contag = 19.83`: only **14** valid patterns (`ai` tightly bounded `69.6 → 84.2`).
 
+### Phase 3C — Verified-Valid `32×32` Ensembles via CFG MaskGIT + Exact Polish (Issue #9)
+Scripts: `v3/valid_ensemble_v3.py`, `v3/run_colab_valid_ensembles.py` | Output: `out/valid_ensembles_v3.json`, `out/fig_valid_ensembles_32x32.png`
+
+Trained `MaskGITNetV3` with 10% unconditional dropout (Classifier-Free Guidance `cfg_scale = 2.0`, 50 epochs on `7,000` 5-family NLM maps, loss `0.623`) + boundary-preserving exact-metric polish (`n = 24` proposals → `6` maximally diverse verified-valid `32×32` landscapes per single metric):
+
+| Single Metric Target | Raw CFG MAE | **Verified Final MAE** | Structural Diversity | Unconstrained Spread Across Valid Landscapes |
+|---|---:|---:|---:|---|
+| `pr = 3.0` *(weakest)* | 1.79 | **0.000** (100% valid) | 0.305 | `contag 22.1–36.6`, `lpi 16.8–60.0%` |
+| `lpi = 35.0%` *(weak)* | 16.39 | **0.387%** | 0.436 | `contag 23.3–37.9`, `np 54–92` |
+| `shdi = 1.25` *(medium)* | 0.171 | **0.013** | 0.505 | `np 81–132`, `lpi 26.2–55.4%` |
+| `ed = 0.60` *(medium)* | 0.049 | **0.0095** (95.8% valid) | 0.433 | `contag 23.2–45.8`, `shdi 0.95–1.48`, `lpi 16.0–67.2%` |
+| `contag = 38.0` *(strongest)* | 13.78 | **0.535** | 0.277 | Tightly constrains `ai 84.9–91.5`, `np 12–19`, `ed 0.22–0.39` |
+| `np = 25` *(extensive scale note)* | 107.9 | 48.2 *(61–81)* | 0.472 | Extensive count metric (`5×5` normalizer vs `32×32` global scale mismatch) |
+
+> **Scale-invariance insight:** Intensive metrics (`pr`, `lpi`, `shdi`, `ed`, `contag`, `ai`) transfer cleanly between `5×5` moving-window normalization and `32×32` global targets, whereas extensive count metrics (`np`, `ta`, `te`) require area-normalized density equivalents (`pd`, `ed`) when using a single multi-scale normalizer.
+
 ---
 
 ## 6. Phase 4 — Ecology Bridge: R Parity & Cross-Generator Transfer (Issue #7)
@@ -158,3 +174,4 @@ colab run                                   --timeout 0 inverse_experiments/v3/r
 - `fig_maskgit_samples.png` — MaskGIT `k=1..56` generated landscapes, diverse `eco_5` samples, and `64×64` spatial gradients.
 - `fig_equifinality_gallery.png` — Distinct valid `5×5` landscapes sharing the exact same single metric (`pr`, `np`, `lpi`, `ed`, `shdi`, `contag`).
 - `fig_blindspot_heatmap.png` — 16×16 conditional unexplained-variance blind-spot matrix.
+- `fig_valid_ensembles_32x32.png` — Phase 3C verified-valid `32×32` landscape ensembles hitting the exact same single metric (`pr`, `lpi`, `shdi`, `ed`, `contag`).

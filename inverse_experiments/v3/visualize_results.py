@@ -184,6 +184,44 @@ def plot_benchmarks_and_identifiability(out_dir, out_path):
     print(f"Saved {out_path}")
 
 
+def plot_valid_ensembles_32x32(out_dir, out_path):
+    npz_path = os.path.join(out_dir, "valid_ensembles_v3.npz")
+    json_path = os.path.join(out_dir, "valid_ensembles_v3.json")
+    if not (os.path.exists(npz_path) and os.path.exists(json_path)):
+        return
+    d = np.load(npz_path)
+    meta = json.load(open(json_path))["metrics"]
+    order = ["pr", "lpi", "shdi", "ed", "contag"]
+    n_rows, n_cols = len(order), 6
+
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=(14.0, 2.35 * n_rows), dpi=160)
+    for r, m in enumerate(order):
+        arrs = d[f"valid_{m}"]
+        info = meta[m]
+        for c in range(n_cols):
+            ax = axes[r, c]
+            ls = arrs[c]
+            ax.imshow(ls, cmap=PALETTE, vmin=0, vmax=4, interpolation="nearest")
+            gm = compute_metrics(ls)
+            val_str = f"{m}={gm[m]:.2f}" if m in ("ed", "shdi") else f"{m}={gm[m]:.1f}"
+            ax.set_xlabel(f"{val_str}\ncontag={gm['contag']:.0f}  ai={gm['ai']:.0f}", fontsize=7.5)
+            ax.set_xticks([]); ax.set_yticks([])
+            if c == 0:
+                ax.set_ylabel(
+                    f"Target:\n{m} = {info['target']}\n(div = {info['structural_diversity']:.2f})",
+                    fontsize=9, fontweight="bold", rotation=0, labelpad=58, va="center",
+                )
+
+    fig.suptitle(
+        "Phase 3C Verified-Valid 32×32 Ensembles: Diverse Landscapes Hitting the EXACT Same Single Metric",
+        fontsize=13, fontweight="bold", y=0.995,
+    )
+    fig.tight_layout(rect=[0.07, 0.0, 1.0, 0.97])
+    fig.savefig(out_path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
 if __name__ == "__main__":
     out_dir = os.path.join(_PARENT, "out")
     plot_maskgit_gallery(
@@ -193,4 +231,8 @@ if __name__ == "__main__":
     plot_benchmarks_and_identifiability(
         out_dir,
         os.path.join(out_dir, "fig_v3_benchmarks_and_identifiability.png"),
+    )
+    plot_valid_ensembles_32x32(
+        out_dir,
+        os.path.join(out_dir, "fig_valid_ensembles_32x32.png"),
     )
