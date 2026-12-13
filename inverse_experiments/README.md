@@ -1,5 +1,7 @@
 # Is the inverse problem (metrics → landscape) unique?
 
+> **Latest v3 Results (Phases 0–4, Colab A100/L4):** See [`v3/RESULTS.md`](v3/RESULTS.md) for the complete writeup, figures, and reproduction commands — including **100.0% (32×32)**, **98.3% (64×64)**, and **90.0% (128×128)** exact layout recovery, **100% zero-shot transfer** to unseen Voronoi/GRF landscapes, **Phase 3 MaskGIT** controllable generation (`k=1..56` + spatial gradients), **Phase 3B Equifinality & Blind-Spot Atlas**, and the **R `landscapemetrics 2.2.1` parity audit**.
+
 Question: given the 5×5 moving-window maps of the thesis' landscape-level metrics,
 how many landscapes produce exactly those maps?
 

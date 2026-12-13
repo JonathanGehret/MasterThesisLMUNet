@@ -1,0 +1,5286 @@
+{
+  "summary": {
+    "test": "/content/work/data/test64.npz",
+    "n": 60,
+    "size": "64x64",
+    "exact_input": {
+      "v3_net_old_decode": {
+        "exact_layout": 0.9,
+        "windows_exact": 0.99964,
+        "patch_shapes_all_right": 0.9833,
+        "n_label_only_errors": 5,
+        "n_shape_errors": 1
+      },
+      "potts_map": {
+        "exact_layout": 0.9667,
+        "windows_exact": 0.99998,
+        "patch_shapes_all_right": 1.0,
+        "n_label_only_errors": 2,
+        "n_shape_errors": 0
+      },
+      "neural_refined": {
+        "exact_layout": 0.9667,
+        "windows_exact": 0.99997,
+        "patch_shapes_all_right": 1.0,
+        "n_label_only_errors": 2,
+        "n_shape_errors": 0
+      },
+      "hybrid_exact16": {
+        "exact_layout": 0.9833,
+        "windows_exact": 0.99999,
+        "patch_shapes_all_right": 1.0,
+        "n_label_only_errors": 1,
+        "n_shape_errors": 0
+      }
+    },
+    "predicted_input": {
+      "v3_net_old_decode": {
+        "exact_layout": 0.9,
+        "windows_exact": 0.99972,
+        "patch_shapes_all_right": 1.0,
+        "n_label_only_errors": 6,
+        "n_shape_errors": 0
+      },
+      "potts_map": {
+        "exact_layout": 0.9667,
+        "windows_exact": 0.99998,
+        "patch_shapes_all_right": 1.0,
+        "n_label_only_errors": 2,
+        "n_shape_errors": 0
+      },
+      "neural_refined": {
+        "exact_layout": 0.9667,
+        "windows_exact": 0.99997,
+        "patch_shapes_all_right": 1.0,
+        "n_label_only_errors": 2,
+        "n_shape_errors": 0
+      }
+    }
+  },
+  "per_map": {
+    "exact_input": [
+      {
+        "idx": 0,
+        "tta_seconds": 0.503,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 101,
+          "n_edges": 352,
+          "sure_thr": 0.9,
+          "score": 730900.346,
+          "solver": "decode_avg",
+          "seconds": 1.37
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.658,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.036
+        }
+      },
+      {
+        "idx": 1,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 136,
+          "n_edges": 647,
+          "sure_thr": 0.9,
+          "score": 506742.69,
+          "solver": "decode_avg",
+          "seconds": 0.848
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.655,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 2,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 154,
+          "n_edges": 689,
+          "sure_thr": 0.9,
+          "score": 557940.944,
+          "solver": "decode_avg",
+          "seconds": 1.153
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.666,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 3,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 230,
+          "n_edges": 1458,
+          "sure_thr": 0.9,
+          "score": 419234.645,
+          "solver": "decode_avg",
+          "seconds": 2.98
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.741,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 4,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9892578125,
+          "metric_values_exact": 0.9954267229352679,
+          "patch_shapes_all_right": false,
+          "label_only_error": false,
+          "shape_error": true
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 190,
+          "n_edges": 981,
+          "sure_thr": 0.9,
+          "score": 526526.172,
+          "solver": "decode_avg",
+          "seconds": 1.493
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.691,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 5,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 102,
+          "n_edges": 344,
+          "sure_thr": 0.9,
+          "score": 690446.61,
+          "solver": "decode_avg",
+          "seconds": 1.001
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.618,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 6,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 119,
+          "n_edges": 532,
+          "sure_thr": 0.9,
+          "score": 563946.655,
+          "solver": "decode_avg",
+          "seconds": 1.049
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.672,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 7,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 157,
+          "n_edges": 857,
+          "sure_thr": 0.9,
+          "score": 457678.982,
+          "solver": "decode_avg",
+          "seconds": 1.151
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.711,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 8,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 131,
+          "n_edges": 532,
+          "sure_thr": 0.9,
+          "score": 646894.824,
+          "solver": "decode_avg",
+          "seconds": 1.116
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.646,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 9,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 44,
+          "n_edges": 70,
+          "sure_thr": 0.9,
+          "score": 1076887.264,
+          "solver": "decode_avg",
+          "seconds": 0.89
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.466,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 10,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 154,
+          "n_edges": 765,
+          "sure_thr": 0.9,
+          "score": 505274.977,
+          "solver": "decode_avg",
+          "seconds": 1.377
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.68,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 11,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 201,
+          "n_edges": 1138,
+          "sure_thr": 0.9,
+          "score": 482723.786,
+          "solver": "decode_avg",
+          "seconds": 1.764
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.781,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 12,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 66,
+          "n_edges": 136,
+          "sure_thr": 0.9,
+          "score": 967743.3,
+          "solver": "decode_avg",
+          "seconds": 0.96
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.522,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 13,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 156,
+          "n_edges": 829,
+          "sure_thr": 0.9,
+          "score": 502152.392,
+          "solver": "decode_avg",
+          "seconds": 1.085
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.706,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 14,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 133,
+          "n_edges": 604,
+          "sure_thr": 0.9,
+          "score": 541605.994,
+          "solver": "decode_avg",
+          "seconds": 1.093
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.669,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 15,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 171,
+          "n_edges": 853,
+          "sure_thr": 0.9,
+          "score": 478374.357,
+          "solver": "decode_avg",
+          "seconds": 1.228
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.712,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 16,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 164,
+          "n_edges": 876,
+          "sure_thr": 0.9,
+          "score": 491219.467,
+          "solver": "decode_avg",
+          "seconds": 1.19
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.725,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 17,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 84,
+          "n_edges": 288,
+          "sure_thr": 0.9,
+          "score": 608760.084,
+          "solver": "decode_avg",
+          "seconds": 0.84
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.605,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 18,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 139,
+          "n_edges": 665,
+          "sure_thr": 0.9,
+          "score": 524854.346,
+          "solver": "decode_avg",
+          "seconds": 1.049
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.689,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 19,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 109,
+          "n_edges": 357,
+          "sure_thr": 0.9,
+          "score": 669624.968,
+          "solver": "decode_avg",
+          "seconds": 0.743
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.634,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 20,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.99951171875,
+          "metric_values_exact": 0.9998604910714286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.99951171875,
+          "metric_values_exact": 0.9998604910714286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 202,
+          "n_edges": 1025,
+          "sure_thr": 0.9,
+          "score": 529808.731,
+          "solver": "decode_avg",
+          "seconds": 1.558
+        },
+        "neural_refined": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.999267578125,
+          "metric_values_exact": 0.999847412109375,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.879,
+        "hybrid_exact16": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.99951171875,
+          "metric_values_exact": 0.9998604910714286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 3,
+          "final_bad_16": 2,
+          "seconds": 3.315
+        }
+      },
+      {
+        "idx": 21,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 217,
+          "n_edges": 1294,
+          "sure_thr": 0.9,
+          "score": 438419.882,
+          "solver": "decode_avg",
+          "seconds": 2.923
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.742,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 22,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 175,
+          "n_edges": 990,
+          "sure_thr": 0.9,
+          "score": 444453.971,
+          "solver": "decode_avg",
+          "seconds": 1.291
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.709,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 23,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 109,
+          "n_edges": 482,
+          "sure_thr": 0.9,
+          "score": 512809.641,
+          "solver": "decode_avg",
+          "seconds": 1.058
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.669,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 24,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 190,
+          "n_edges": 1124,
+          "sure_thr": 0.9,
+          "score": 426279.179,
+          "solver": "decode_avg",
+          "seconds": 1.7
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.706,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 25,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 101,
+          "n_edges": 463,
+          "sure_thr": 0.9,
+          "score": 544201.544,
+          "solver": "decode_avg",
+          "seconds": 0.743
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.634,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 26,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 76,
+          "n_edges": 201,
+          "sure_thr": 0.9,
+          "score": 897279.521,
+          "solver": "decode_avg",
+          "seconds": 1.02
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.516,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 27,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 159,
+          "n_edges": 765,
+          "sure_thr": 0.9,
+          "score": 552545.49,
+          "solver": "decode_avg",
+          "seconds": 1.083
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.684,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 28,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 89,
+          "n_edges": 274,
+          "sure_thr": 0.9,
+          "score": 760576.826,
+          "solver": "decode_avg",
+          "seconds": 0.918
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.606,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 29,
+        "tta_seconds": 0.082,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 128,
+          "n_edges": 569,
+          "sure_thr": 0.9,
+          "score": 529993.124,
+          "solver": "decode_avg",
+          "seconds": 1.042
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.708,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 30,
+        "tta_seconds": 0.077,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 121,
+          "n_edges": 439,
+          "sure_thr": 0.9,
+          "score": 688224.058,
+          "solver": "decode_avg",
+          "seconds": 1.063
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.632,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 31,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 109,
+          "n_edges": 396,
+          "sure_thr": 0.9,
+          "score": 627406.411,
+          "solver": "decode_avg",
+          "seconds": 1.027
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.616,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 32,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 128,
+          "n_edges": 526,
+          "sure_thr": 0.9,
+          "score": 566935.873,
+          "solver": "decode_avg",
+          "seconds": 1.005
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.638,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 33,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.996337890625,
+          "metric_values_exact": 0.9990103585379464,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 170,
+          "n_edges": 829,
+          "sure_thr": 0.9,
+          "score": 550841.11,
+          "solver": "decode_avg",
+          "seconds": 1.107
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.697,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 34,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 154,
+          "n_edges": 752,
+          "sure_thr": 0.9,
+          "score": 516252.634,
+          "solver": "decode_avg",
+          "seconds": 1.246
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.686,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 35,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9990234375,
+          "metric_values_exact": 0.9997384207589286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9990234375,
+          "metric_values_exact": 0.9997384207589286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 155,
+          "n_edges": 703,
+          "sure_thr": 0.9,
+          "score": 626454.254,
+          "solver": "decode_avg",
+          "seconds": 1.186
+        },
+        "neural_refined": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9990234375,
+          "metric_values_exact": 0.9997384207589286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.748,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 4,
+          "final_bad_16": 0,
+          "seconds": 0.132
+        }
+      },
+      {
+        "idx": 36,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 78,
+          "n_edges": 201,
+          "sure_thr": 0.9,
+          "score": 901206.058,
+          "solver": "decode_avg",
+          "seconds": 0.918
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.546,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.037
+        }
+      },
+      {
+        "idx": 37,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 95,
+          "n_edges": 330,
+          "sure_thr": 0.9,
+          "score": 716082.112,
+          "solver": "decode_avg",
+          "seconds": 1.038
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.626,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.036
+        }
+      },
+      {
+        "idx": 38,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 60,
+          "n_edges": 133,
+          "sure_thr": 0.9,
+          "score": 988461.547,
+          "solver": "decode_avg",
+          "seconds": 0.844
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.496,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 39,
+        "tta_seconds": 0.08,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 184,
+          "n_edges": 1025,
+          "sure_thr": 0.9,
+          "score": 481726.315,
+          "solver": "decode_avg",
+          "seconds": 1.446
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.719,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 40,
+        "tta_seconds": 0.078,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 157,
+          "n_edges": 756,
+          "sure_thr": 0.9,
+          "score": 576964.447,
+          "solver": "decode_avg",
+          "seconds": 1.154
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.672,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 41,
+        "tta_seconds": 0.083,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 172,
+          "n_edges": 950,
+          "sure_thr": 0.9,
+          "score": 465652.557,
+          "solver": "decode_avg",
+          "seconds": 1.249
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.735,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 42,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 155,
+          "n_edges": 706,
+          "sure_thr": 0.9,
+          "score": 563487.116,
+          "solver": "decode_avg",
+          "seconds": 1.073
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.678,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 43,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 100,
+          "n_edges": 357,
+          "sure_thr": 0.9,
+          "score": 648910.63,
+          "solver": "decode_avg",
+          "seconds": 0.991
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.632,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 44,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 62,
+          "n_edges": 145,
+          "sure_thr": 0.9,
+          "score": 931502.33,
+          "solver": "decode_avg",
+          "seconds": 0.815
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.519,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 45,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 88,
+          "n_edges": 253,
+          "sure_thr": 0.9,
+          "score": 808039.18,
+          "solver": "decode_avg",
+          "seconds": 1.021
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.595,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 46,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 48,
+          "n_edges": 129,
+          "sure_thr": 0.9,
+          "score": 733081.825,
+          "solver": "decode_avg",
+          "seconds": 0.623
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.604,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 47,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 156,
+          "n_edges": 699,
+          "sure_thr": 0.9,
+          "score": 571598.641,
+          "solver": "decode_avg",
+          "seconds": 1.287
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.688,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 48,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 77,
+          "n_edges": 205,
+          "sure_thr": 0.9,
+          "score": 837402.914,
+          "solver": "decode_avg",
+          "seconds": 1.013
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.586,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 49,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 143,
+          "n_edges": 593,
+          "sure_thr": 0.9,
+          "score": 616004.829,
+          "solver": "decode_avg",
+          "seconds": 1.012
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.67,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 50,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 137,
+          "n_edges": 590,
+          "sure_thr": 0.9,
+          "score": 525929.028,
+          "solver": "decode_avg",
+          "seconds": 1.085
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.642,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 51,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 74,
+          "n_edges": 159,
+          "sure_thr": 0.9,
+          "score": 1022321.346,
+          "solver": "decode_avg",
+          "seconds": 0.896
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.509,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 52,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 92,
+          "n_edges": 297,
+          "sure_thr": 0.9,
+          "score": 662122.388,
+          "solver": "decode_avg",
+          "seconds": 0.876
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.632,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 53,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.995361328125,
+          "metric_values_exact": 0.9988795689174107,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 165,
+          "n_edges": 793,
+          "sure_thr": 0.9,
+          "score": 568895.555,
+          "solver": "cpsat",
+          "seconds": 3.132
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.692,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 54,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.998779296875,
+          "metric_values_exact": 0.9996555873325893,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 165,
+          "n_edges": 747,
+          "sure_thr": 0.9,
+          "score": 588292.734,
+          "solver": "decode_avg",
+          "seconds": 1.107
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.676,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 55,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 124,
+          "n_edges": 513,
+          "sure_thr": 0.9,
+          "score": 561060.279,
+          "solver": "decode_avg",
+          "seconds": 1.05
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.634,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 56,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 201,
+          "n_edges": 1070,
+          "sure_thr": 0.9,
+          "score": 510670.778,
+          "solver": "decode_avg",
+          "seconds": 1.967
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.719,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 57,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 66,
+          "n_edges": 187,
+          "sure_thr": 0.9,
+          "score": 755134.01,
+          "solver": "decode_avg",
+          "seconds": 0.906
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.56,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      },
+      {
+        "idx": 58,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 146,
+          "n_edges": 790,
+          "sure_thr": 0.9,
+          "score": 473702.266,
+          "solver": "decode_avg",
+          "seconds": 1.191
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.705,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.034
+        }
+      },
+      {
+        "idx": 59,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 145,
+          "n_edges": 596,
+          "sure_thr": 0.9,
+          "score": 657261.989,
+          "solver": "decode_avg",
+          "seconds": 1.147
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.673,
+        "hybrid_exact16": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "exact16_info": {
+          "init_bad_16": 0,
+          "final_bad_16": 0,
+          "seconds": 0.035
+        }
+      }
+    ],
+    "predicted_input": [
+      {
+        "idx": 0,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 101,
+          "n_edges": 352,
+          "sure_thr": 0.9,
+          "score": 730900.557,
+          "solver": "decode_avg",
+          "seconds": 1.034
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.626
+      },
+      {
+        "idx": 1,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 136,
+          "n_edges": 647,
+          "sure_thr": 0.9,
+          "score": 506742.463,
+          "solver": "decode_avg",
+          "seconds": 0.898
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.643
+      },
+      {
+        "idx": 2,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 154,
+          "n_edges": 689,
+          "sure_thr": 0.9,
+          "score": 557939.682,
+          "solver": "decode_avg",
+          "seconds": 1.116
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.682
+      },
+      {
+        "idx": 3,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 230,
+          "n_edges": 1458,
+          "sure_thr": 0.9,
+          "score": 419225.329,
+          "solver": "decode_avg",
+          "seconds": 2.412
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.733
+      },
+      {
+        "idx": 4,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.993896484375,
+          "metric_values_exact": 0.99853515625,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 190,
+          "n_edges": 981,
+          "sure_thr": 0.9,
+          "score": 526526.836,
+          "solver": "decode_avg",
+          "seconds": 1.536
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.716
+      },
+      {
+        "idx": 5,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 102,
+          "n_edges": 344,
+          "sure_thr": 0.9,
+          "score": 690446.411,
+          "solver": "decode_avg",
+          "seconds": 0.899
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.604
+      },
+      {
+        "idx": 6,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 119,
+          "n_edges": 532,
+          "sure_thr": 0.9,
+          "score": 563947.03,
+          "solver": "decode_avg",
+          "seconds": 1.094
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.667
+      },
+      {
+        "idx": 7,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 157,
+          "n_edges": 857,
+          "sure_thr": 0.9,
+          "score": 457677.708,
+          "solver": "decode_avg",
+          "seconds": 1.273
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.732
+      },
+      {
+        "idx": 8,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 131,
+          "n_edges": 532,
+          "sure_thr": 0.9,
+          "score": 646895.953,
+          "solver": "decode_avg",
+          "seconds": 1.094
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.639
+      },
+      {
+        "idx": 9,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 44,
+          "n_edges": 70,
+          "sure_thr": 0.9,
+          "score": 1076887.418,
+          "solver": "decode_avg",
+          "seconds": 0.887
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.457
+      },
+      {
+        "idx": 10,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 154,
+          "n_edges": 765,
+          "sure_thr": 0.9,
+          "score": 505274.74,
+          "solver": "decode_avg",
+          "seconds": 1.375
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.673
+      },
+      {
+        "idx": 11,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 201,
+          "n_edges": 1138,
+          "sure_thr": 0.9,
+          "score": 482715.039,
+          "solver": "decode_avg",
+          "seconds": 2.676
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.713
+      },
+      {
+        "idx": 12,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 66,
+          "n_edges": 136,
+          "sure_thr": 0.9,
+          "score": 967743.469,
+          "solver": "decode_avg",
+          "seconds": 0.969
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.52
+      },
+      {
+        "idx": 13,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 156,
+          "n_edges": 829,
+          "sure_thr": 0.9,
+          "score": 502140.78,
+          "solver": "decode_avg",
+          "seconds": 1.146
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.717
+      },
+      {
+        "idx": 14,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 133,
+          "n_edges": 604,
+          "sure_thr": 0.9,
+          "score": 541606.073,
+          "solver": "decode_avg",
+          "seconds": 1.077
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.687
+      },
+      {
+        "idx": 15,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 171,
+          "n_edges": 853,
+          "sure_thr": 0.9,
+          "score": 478371.725,
+          "solver": "decode_avg",
+          "seconds": 1.14
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.716
+      },
+      {
+        "idx": 16,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 164,
+          "n_edges": 876,
+          "sure_thr": 0.9,
+          "score": 491218.84,
+          "solver": "decode_avg",
+          "seconds": 1.237
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.703
+      },
+      {
+        "idx": 17,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 84,
+          "n_edges": 288,
+          "sure_thr": 0.9,
+          "score": 608758.819,
+          "solver": "decode_avg",
+          "seconds": 0.936
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.626
+      },
+      {
+        "idx": 18,
+        "tta_seconds": 0.077,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 139,
+          "n_edges": 665,
+          "sure_thr": 0.9,
+          "score": 524850.389,
+          "solver": "decode_avg",
+          "seconds": 1.093
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.691
+      },
+      {
+        "idx": 19,
+        "tta_seconds": 0.081,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 109,
+          "n_edges": 357,
+          "sure_thr": 0.9,
+          "score": 669623.815,
+          "solver": "decode_avg",
+          "seconds": 0.75
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.639
+      },
+      {
+        "idx": 20,
+        "tta_seconds": 0.077,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.99951171875,
+          "metric_values_exact": 0.9998604910714286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.99951171875,
+          "metric_values_exact": 0.9998604910714286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 202,
+          "n_edges": 1025,
+          "sure_thr": 0.9,
+          "score": 529793.212,
+          "solver": "decode_avg",
+          "seconds": 1.794
+        },
+        "neural_refined": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.999267578125,
+          "metric_values_exact": 0.999847412109375,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.865
+      },
+      {
+        "idx": 21,
+        "tta_seconds": 0.08,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 217,
+          "n_edges": 1294,
+          "sure_thr": 0.9,
+          "score": 438410.244,
+          "solver": "decode_avg",
+          "seconds": 2.949
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.734
+      },
+      {
+        "idx": 22,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 175,
+          "n_edges": 990,
+          "sure_thr": 0.9,
+          "score": 444443.719,
+          "solver": "decode_avg",
+          "seconds": 1.396
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.73
+      },
+      {
+        "idx": 23,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 109,
+          "n_edges": 482,
+          "sure_thr": 0.9,
+          "score": 512808.769,
+          "solver": "decode_avg",
+          "seconds": 1.08
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.668
+      },
+      {
+        "idx": 24,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 190,
+          "n_edges": 1124,
+          "sure_thr": 0.9,
+          "score": 426275.473,
+          "solver": "decode_avg",
+          "seconds": 1.485
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.678
+      },
+      {
+        "idx": 25,
+        "tta_seconds": 0.078,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 101,
+          "n_edges": 463,
+          "sure_thr": 0.9,
+          "score": 544202.117,
+          "solver": "decode_avg",
+          "seconds": 0.75
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.635
+      },
+      {
+        "idx": 26,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 76,
+          "n_edges": 201,
+          "sure_thr": 0.9,
+          "score": 897279.175,
+          "solver": "decode_avg",
+          "seconds": 1.027
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.541
+      },
+      {
+        "idx": 27,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 159,
+          "n_edges": 765,
+          "sure_thr": 0.9,
+          "score": 552547.266,
+          "solver": "decode_avg",
+          "seconds": 1.218
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.684
+      },
+      {
+        "idx": 28,
+        "tta_seconds": 0.078,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 89,
+          "n_edges": 274,
+          "sure_thr": 0.9,
+          "score": 760576.373,
+          "solver": "decode_avg",
+          "seconds": 0.907
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.603
+      },
+      {
+        "idx": 29,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 128,
+          "n_edges": 569,
+          "sure_thr": 0.9,
+          "score": 529992.594,
+          "solver": "decode_avg",
+          "seconds": 1.015
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.686
+      },
+      {
+        "idx": 30,
+        "tta_seconds": 0.081,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 121,
+          "n_edges": 439,
+          "sure_thr": 0.9,
+          "score": 688226.898,
+          "solver": "decode_avg",
+          "seconds": 1.066
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.673
+      },
+      {
+        "idx": 31,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 109,
+          "n_edges": 396,
+          "sure_thr": 0.9,
+          "score": 627412.068,
+          "solver": "decode_avg",
+          "seconds": 1.002
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.617
+      },
+      {
+        "idx": 32,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 128,
+          "n_edges": 526,
+          "sure_thr": 0.9,
+          "score": 566933.003,
+          "solver": "decode_avg",
+          "seconds": 1.022
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.63
+      },
+      {
+        "idx": 33,
+        "tta_seconds": 0.073,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.996337890625,
+          "metric_values_exact": 0.9990103585379464,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 170,
+          "n_edges": 829,
+          "sure_thr": 0.9,
+          "score": 550842.801,
+          "solver": "decode_avg",
+          "seconds": 1.208
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.691
+      },
+      {
+        "idx": 34,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 154,
+          "n_edges": 752,
+          "sure_thr": 0.9,
+          "score": 516247.849,
+          "solver": "decode_avg",
+          "seconds": 1.06
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.678
+      },
+      {
+        "idx": 35,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9990234375,
+          "metric_values_exact": 0.9997384207589286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9990234375,
+          "metric_values_exact": 0.9997384207589286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 155,
+          "n_edges": 703,
+          "sure_thr": 0.9,
+          "score": 626462.972,
+          "solver": "decode_avg",
+          "seconds": 1.236
+        },
+        "neural_refined": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.9990234375,
+          "metric_values_exact": 0.9997384207589286,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.738
+      },
+      {
+        "idx": 36,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 78,
+          "n_edges": 201,
+          "sure_thr": 0.9,
+          "score": 901205.039,
+          "solver": "decode_avg",
+          "seconds": 0.916
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.556
+      },
+      {
+        "idx": 37,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 95,
+          "n_edges": 330,
+          "sure_thr": 0.9,
+          "score": 716081.758,
+          "solver": "decode_avg",
+          "seconds": 1.025
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.607
+      },
+      {
+        "idx": 38,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 60,
+          "n_edges": 133,
+          "sure_thr": 0.9,
+          "score": 988462.108,
+          "solver": "decode_avg",
+          "seconds": 0.821
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.527
+      },
+      {
+        "idx": 39,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 184,
+          "n_edges": 1025,
+          "sure_thr": 0.9,
+          "score": 481719.057,
+          "solver": "decode_avg",
+          "seconds": 1.429
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.717
+      },
+      {
+        "idx": 40,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 157,
+          "n_edges": 756,
+          "sure_thr": 0.9,
+          "score": 576958.942,
+          "solver": "decode_avg",
+          "seconds": 1.152
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.674
+      },
+      {
+        "idx": 41,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 172,
+          "n_edges": 950,
+          "sure_thr": 0.9,
+          "score": 465652.538,
+          "solver": "decode_avg",
+          "seconds": 1.298
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.7
+      },
+      {
+        "idx": 42,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 155,
+          "n_edges": 706,
+          "sure_thr": 0.9,
+          "score": 563486.988,
+          "solver": "decode_avg",
+          "seconds": 1.148
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.672
+      },
+      {
+        "idx": 43,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 100,
+          "n_edges": 357,
+          "sure_thr": 0.9,
+          "score": 648906.56,
+          "solver": "decode_avg",
+          "seconds": 0.997
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.633
+      },
+      {
+        "idx": 44,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 62,
+          "n_edges": 145,
+          "sure_thr": 0.9,
+          "score": 931500.835,
+          "solver": "decode_avg",
+          "seconds": 0.819
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.516
+      },
+      {
+        "idx": 45,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 88,
+          "n_edges": 253,
+          "sure_thr": 0.9,
+          "score": 808038.78,
+          "solver": "decode_avg",
+          "seconds": 1.027
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.581
+      },
+      {
+        "idx": 46,
+        "tta_seconds": 0.076,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 48,
+          "n_edges": 129,
+          "sure_thr": 0.9,
+          "score": 733081.148,
+          "solver": "decode_avg",
+          "seconds": 0.716
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.603
+      },
+      {
+        "idx": 47,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 156,
+          "n_edges": 699,
+          "sure_thr": 0.9,
+          "score": 571597.24,
+          "solver": "decode_avg",
+          "seconds": 1.348
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.692
+      },
+      {
+        "idx": 48,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 77,
+          "n_edges": 205,
+          "sure_thr": 0.9,
+          "score": 837403.4,
+          "solver": "decode_avg",
+          "seconds": 1.02
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.574
+      },
+      {
+        "idx": 49,
+        "tta_seconds": 0.077,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 143,
+          "n_edges": 593,
+          "sure_thr": 0.9,
+          "score": 616005.055,
+          "solver": "decode_avg",
+          "seconds": 1.102
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.668
+      },
+      {
+        "idx": 50,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 137,
+          "n_edges": 590,
+          "sure_thr": 0.9,
+          "score": 525927.066,
+          "solver": "decode_avg",
+          "seconds": 0.961
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.645
+      },
+      {
+        "idx": 51,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 74,
+          "n_edges": 159,
+          "sure_thr": 0.9,
+          "score": 1022319.006,
+          "solver": "decode_avg",
+          "seconds": 0.866
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.51
+      },
+      {
+        "idx": 52,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 92,
+          "n_edges": 297,
+          "sure_thr": 0.9,
+          "score": 662122.56,
+          "solver": "decode_avg",
+          "seconds": 0.959
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.635
+      },
+      {
+        "idx": 53,
+        "tta_seconds": 0.087,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.995361328125,
+          "metric_values_exact": 0.9988795689174107,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 165,
+          "n_edges": 793,
+          "sure_thr": 0.9,
+          "score": 568908.961,
+          "solver": "cpsat",
+          "seconds": 3.128
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.69
+      },
+      {
+        "idx": 54,
+        "tta_seconds": 0.074,
+        "v3_net_old_decode": {
+          "exact_layout": false,
+          "windows_all_metrics_exact": 0.998779296875,
+          "metric_values_exact": 0.9996555873325893,
+          "patch_shapes_all_right": true,
+          "label_only_error": true,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 165,
+          "n_edges": 747,
+          "sure_thr": 0.9,
+          "score": 588282.566,
+          "solver": "decode_avg",
+          "seconds": 1.196
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.667
+      },
+      {
+        "idx": 55,
+        "tta_seconds": 0.072,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 124,
+          "n_edges": 513,
+          "sure_thr": 0.9,
+          "score": 561061.556,
+          "solver": "decode_avg",
+          "seconds": 1.066
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.641
+      },
+      {
+        "idx": 56,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 201,
+          "n_edges": 1070,
+          "sure_thr": 0.9,
+          "score": 510669.157,
+          "solver": "decode_avg",
+          "seconds": 1.576
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.728
+      },
+      {
+        "idx": 57,
+        "tta_seconds": 0.078,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 66,
+          "n_edges": 187,
+          "sure_thr": 0.9,
+          "score": 755127.035,
+          "solver": "decode_avg",
+          "seconds": 0.914
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.544
+      },
+      {
+        "idx": 58,
+        "tta_seconds": 0.078,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 146,
+          "n_edges": 790,
+          "sure_thr": 0.9,
+          "score": 473699.174,
+          "solver": "decode_avg",
+          "seconds": 1.191
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.715
+      },
+      {
+        "idx": 59,
+        "tta_seconds": 0.075,
+        "v3_net_old_decode": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_map": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "potts_info": {
+          "n_superpixels": 145,
+          "n_edges": 596,
+          "sure_thr": 0.9,
+          "score": 657263.399,
+          "solver": "decode_avg",
+          "seconds": 1.107
+        },
+        "neural_refined": {
+          "exact_layout": true,
+          "windows_all_metrics_exact": 1.0,
+          "metric_values_exact": 1.0,
+          "patch_shapes_all_right": true,
+          "label_only_error": false,
+          "shape_error": false
+        },
+        "neural_refine_seconds": 1.648
+      }
+    ]
+  }
+}
