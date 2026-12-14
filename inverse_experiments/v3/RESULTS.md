@@ -162,6 +162,12 @@ Evaluated our saved full-scale `v3` weights (trained **strictly** on synthetic `
 - `ForwardNetV3` achieves **`R² = 0.993–0.996`** zero-shot on real satellite imagery across both continents.
 - Our Phase 2A/2B decoder + syndrome refiner **2×–3× boosted** exact recovery on real satellite tiles (`16.7% → 43.3%` Europe, `30.0% → 60.0%` USA, `94–98.5%` exact `5×5` windows) without a single real training example. Figure: `out/fig_real_satellite_reconstruction.png`.
 
+### D. Universal Multi-Generator + Variable-`k` Training Ablation (`v3/run_colab_universal.py`, `out/eval_univ_xgen_32.json`, `out/eval_univ_real_landcover.json`)
+Trained a smaller universal model (`base_c=96`, 10.6M params, 40 epochs) from scratch on `9,500` landscapes spanning all 5 NLM families × variable `k ∈ {2,3,4,5}`:
+- **On `percolation_k5` (fine pixel noise):** Window exactness jumped **53.8% → 71.0%** (+17.2 pts), exact layout **0.0% → 6.7%**, and `ForwardNetV3` R² **0.9869 → 0.9955**.
+- **On structured NLMs & variable `k`:** `mosaic_k5` **100.0%**, `randomcluster_k5` **93.3%** (`100%` shapes OK), `gaussianfield_k3` **93.3%**, `randomcluster_k3` **86.7%**, `gaussianfield_k5` **80.0%**, `fbm_k5` **36.7%**.
+- **Key scaling takeaway vs. full `base_c=128` (`randomcluster_k5`):** On real satellite land cover (`podlasie_ccilc` **43.3% vs 13.3%**, `augusta_nlcd` **60.0% vs 36.7%**), the larger, longer-trained `base_c=128` (`21k` maps) model still outperformed the smaller mixed-from-scratch model (`base_c=96`, `9.5k` maps split across 20 `(family, k)` combinations) — showing that **full-scale pretraining + multi-generator fine-tuning** is strictly better than splitting a smaller budget from scratch.
+
 ---
 
 ## 7. Quick Reproduction Commands
