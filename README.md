@@ -6,7 +6,41 @@
 
 ## Overview
 
-LMUNet explores whether convolutional models (U‑Nets) can learn to predict landscape metrics that are commonly computed with R packages. The repository contains R scripts for generating Neutral Landscape Models and calculating reference metrics, alongside Python code and notebooks for training and evaluating models that estimate those metrics from image inputs.
+LMUNet began as a Master's thesis exploring whether convolutional models (U‑Nets) can learn to predict 56 landscape metrics (`landscape → metrics`) that are commonly computed with R's `landscapemetrics` package. The repository contains the original R scripts and Python notebooks alongside **`inverse_experiments/`**, which extends the thesis in the **reverse and generative directions** (`metrics → exact landscape`, controllable landscape generation from `1–56` metrics, metric equifinality / blind-spot analysis, and zero-shot real satellite land-cover reconstruction).
+
+---
+
+## Beyond the Thesis: Inverse & Generative LMUNet (`v3`)
+
+Full scientific writeup, debugging notes, and reproduction commands: **[`inverse_experiments/v3/RESULTS.md`](inverse_experiments/v3/RESULTS.md)**
+
+- **One-Click Colab GPU Training:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JonathanGehret/MasterThesisLMUNet/blob/main/inverse_experiments/v3/LMUNet_Inverse_v3_Colab.ipynb) (`LMUNet_Inverse_v3_Colab.ipynb`)
+- **Interactive Ecological Landscape Generator (Gradio UI):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JonathanGehret/MasterThesisLMUNet/blob/main/inverse_experiments/v3/LMUNet_Interactive_Generator_Colab.ipynb) (`LMUNet_Interactive_Generator_Colab.ipynb`)
+
+### Headline Benchmarks
+
+| Task / Dataset | Previous `v2` | **`v3` Result** | Details |
+|---|---:|---:|---|
+| `ForwardNet` (`5×5` → 56 metrics, $S_5 \times D_4$) | `R² = 0.9806` | **`R² = 0.9939+`**, **`R²(16) = 0.9994`** | 960× exact symmetry deduplication |
+| **32×32** Exact Layout Recovery (n=100) | 86.5% / 82.5% | **100.0%** *(Exact16)* / **99.0%** *(pure neural)* | 0 shape errors |
+| **64×64** Exact Layout Recovery (n=60) | 53.3% / 58.3% | **98.3%** *(Exact16)* / **96.7%** *(pure neural)* | 100% exact patch shapes |
+| **128×128** Exact Layout Recovery (n=30) | 25.0% / 25.0% | **90.0%** *(Exact16 & pred pure neural!)* | **3.6× gain**, 100% exact shapes after Potts |
+| **Zero-Shot Unseen NLMs** (`mosaic`, `GRF k=3`, `GRF k=5`) | — | **100% / 97.5–100% / 84–87.5%** | Trained only on `randomcluster_k5` |
+| **Zero-Shot Real Satellite Land Cover** (Europe & USA) | — | **43.3% (Europe) / 60.0% (USA)** bit-exact | **94.4–98.5%** exact `5×5` windows, `Fwd R² = 0.995` |
+| **Single-Metric Identifiability (`k=1`)** | — | **`contag` = 78.4% unique** (`cohesion` 62.0%) | Full 56-metric ranking & 16×16 blind-spot atlas |
+| **R `landscapemetrics 2.2.1` Parity Audit** | — | **39 / 56 exact** | Remaining border/formula conventions documented |
+
+### Key Figures
+
+![Inverse v3 full benchmarks and 1-metric identifiability](inverse_experiments/out/fig_v3_benchmarks_and_identifiability.png)
+
+![Zero-shot real satellite land-cover reconstruction](inverse_experiments/out/fig_real_satellite_reconstruction.png)
+
+![Phase 3B metric blind-spot matrix](inverse_experiments/out/fig_blindspot_heatmap.png)
+
+![Phase 3C verified-valid 32x32 landscape ensembles](inverse_experiments/out/fig_valid_ensembles_32x32.png)
+
+---
 
 ## Quick start
 

@@ -1,0 +1,161 @@
+{
+  "test": "/content/work_maskgit/data/test32_mixed.npz",
+  "n_maps": 12,
+  "single_metric_dense": {
+    "contag": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.2091,
+      "global_mae": {
+        "contag": 10.318
+      },
+      "window_5x5_mae": {
+        "contag": 15.5196
+      }
+    },
+    "cohesion": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.1812,
+      "global_mae": {
+        "cohesion": 2.5485
+      },
+      "window_5x5_mae": {
+        "cohesion": 7.1358
+      }
+    },
+    "shdi": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.2026,
+      "global_mae": {
+        "shdi": 0.2962
+      },
+      "window_5x5_mae": {
+        "shdi": 0.1959
+      }
+    },
+    "ai": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.2147,
+      "global_mae": {
+        "ai": 8.9707
+      },
+      "window_5x5_mae": {
+        "ai": 8.8404
+      }
+    },
+    "ed": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.2094,
+      "global_mae": {
+        "ed": 0.1408
+      },
+      "window_5x5_mae": {
+        "ed": 0.1691
+      }
+    }
+  },
+  "single_metric_global": {
+    "contag": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.3183,
+      "global_mae": {
+        "contag": 8.6829
+      }
+    },
+    "cohesion": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.235,
+      "global_mae": {
+        "cohesion": 2.7974
+      }
+    },
+    "shdi": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.2615,
+      "global_mae": {
+        "shdi": 0.2025
+      }
+    },
+    "ai": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.26,
+      "global_mae": {
+        "ai": 7.0565
+      }
+    },
+    "ed": {
+      "n_maps": 12,
+      "n_samples": 4,
+      "mean_diversity": 0.2675,
+      "global_mae": {
+        "ed": 0.1561
+      }
+    }
+  },
+  "global_eco5": {
+    "n_maps": 12,
+    "n_samples": 4,
+    "mean_diversity": 0.2539,
+    "global_mae": {
+      "contag": 10.3361,
+      "ed": 0.1875,
+      "pd": 0.0152,
+      "shdi": 0.2429,
+      "ai": 7.7484
+    }
+  },
+  "spatial_gradient_64x64": {
+    "size": 64,
+    "n_samples": 4,
+    "targets": {
+      "left": {
+        "contag": 25.0,
+        "ed": 1.0,
+        "ai": 45.0
+      },
+      "right": {
+        "contag": 45.0,
+        "ed": 0.25,
+        "ai": 88.0
+      }
+    },
+    "mean_diversity": 0.3212,
+    "achieved_left": {
+      "contag": 27.017,
+      "ed": 0.519,
+      "ai": 75.224
+    },
+    "achieved_right": {
+      "contag": 40.171,
+      "ed": 0.291,
+      "ai": 87.046
+    }
+  },
+  "full_56_dense": {
+    "n_maps": 6,
+    "mean_diversity": 0.1686,
+    "eco5_window_mae": {
+      "contag": 10.5451,
+      "ed": 0.125,
+      "pd": 0.0396,
+      "shdi": 0.1691,
+      "ai": 6.9368
+    },
+    "eco5_global_mae": {
+      "contag": 14.9138,
+      "ed": 0.1195,
+      "pd": 0.0201,
+      "shdi": 0.3574,
+      "ai": 3.9011
+    }
+  },
+  "elapsed_seconds": 47.16
+}
