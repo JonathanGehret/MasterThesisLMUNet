@@ -14,8 +14,8 @@ LMUNet began as a Master's thesis exploring whether convolutional models (U‑Ne
 
 Full scientific writeup, debugging notes, and reproduction commands: **[`inverse_experiments/v3/RESULTS.md`](inverse_experiments/v3/RESULTS.md)**
 
-- **One-Click Colab GPU Training:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JonathanGehret/MasterThesisLMUNet/blob/inverse-v3/inverse_experiments/v3/LMUNet_Inverse_v3_Colab.ipynb) (`LMUNet_Inverse_v3_Colab.ipynb`)
-- **Interactive Ecological Landscape Generator (Gradio UI):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JonathanGehret/MasterThesisLMUNet/blob/inverse-v3/inverse_experiments/v3/LMUNet_Interactive_Generator_Colab.ipynb) (`LMUNet_Interactive_Generator_Colab.ipynb`)
+- **One-Click Colab GPU Training:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JonathanGehret/MasterThesisLMUNet/blob/main/inverse_experiments/v3/LMUNet_Inverse_v3_Colab.ipynb) (`LMUNet_Inverse_v3_Colab.ipynb`)
+- **Interactive Ecological Landscape Generator (Gradio UI):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JonathanGehret/MasterThesisLMUNet/blob/main/inverse_experiments/v3/LMUNet_Interactive_Generator_Colab.ipynb) (`LMUNet_Interactive_Generator_Colab.ipynb`)
 
 ### Headline Benchmarks
 
